@@ -1,0 +1,85 @@
+{
+  "categories": [
+    "Consultations & pricing",
+    "Working with a lawyer",
+    "Documents & court",
+    "Online & payment"
+  ],
+  "items": [
+    {
+      "category": "Consultations & pricing",
+      "q": "How much does an initial consultation cost?",
+      "a": "A spoken consultation by phone, video call, or in person starts at $35 and lasts up to 60 minutes. Criminal defense consultations start at $60. Initial personal bankruptcy evaluations are free. Exact pricing is confirmed before payment after a brief summary of your case."
+    },
+    {
+      "category": "Consultations & pricing",
+      "q": "Why are some rates fixed while others say \"from\"?",
+      "a": "Flat rates cover predictable tasks such as standard claims, powers of attorney, or payment orders. \"From\" pricing applies when effort depends on complexity, document volume, hearing count, or jurisdiction. The final fee is agreed in writing before work starts."
+    },
+    {
+      "category": "Consultations & pricing",
+      "q": "Will extra fees appear mid-case?",
+      "a": "Not if the scope stays the same. Engagement letters separate included work from pass-through costs such as court filing fees, appraisals, notary tariffs, and travel. If you expand the scope — for instance adding an appeal — we sign an addendum with pricing beforehand."
+    },
+    {
+      "category": "Consultations & pricing",
+      "q": "Can I get a written legal opinion after the call?",
+      "a": "Yes. We can prepare a written memorandum with statutory citations, risk analysis, and a step-by-step action plan starting at $65 depending on complexity and document volume."
+    },
+    {
+      "category": "Working with a lawyer",
+      "q": "How is the right specialist assigned?",
+      "a": "Submit a request or call. We ask a few clarifying questions and route your matter to a focused specialist. Cross-disciplinary matters (for example divorce involving a business) are staffed by two lawyers led by a senior partner."
+    },
+    {
+      "category": "Working with a lawyer",
+      "q": "Do you handle clients in other cities?",
+      "a": "Yes. Most consultations and drafting happen remotely over phone, video, and email. For out-of-town hearings we either travel or coordinate with vetted local counsel under our supervision — always agreed in advance."
+    },
+    {
+      "category": "Working with a lawyer",
+      "q": "Who handles my case after signing?",
+      "a": "The engagement letter names the responsible attorney and supporting team. You always have a direct point of contact. If reassignment is needed, case files transition internally without losing context."
+    },
+    {
+      "category": "Working with a lawyer",
+      "q": "How quickly do you respond to inquiries?",
+      "a": "Within 15 minutes during business hours (demo SLA). Overnight inquiries are picked up at 9:00 AM, while urgent matters such as detention or searches use the 24/7 emergency line."
+    },
+    {
+      "category": "Documents & court",
+      "q": "What documents should I bring to a consultation?",
+      "a": "Start with a brief description and any relevant contracts, messages, notices, or IDs. You do not need to send everything upfront — the lawyer will flag what matters most. Originals are only needed for notarization or closing formalities."
+    },
+    {
+      "category": "Documents & court",
+      "q": "Do you guarantee a court win?",
+      "a": "No ethical lawyer guarantees a judicial outcome. We guarantee disciplined execution: file review, evidentiary prep, deadline tracking, hearing attendance, and candid risk reporting before you decide to litigate."
+    },
+    {
+      "category": "Documents & court",
+      "q": "Can you appeal a ruling handled by another firm?",
+      "a": "Yes. We review the record, judgment, and hearing transcripts to evaluate appeal or cassation grounds and deadlines. If prospects are weak, we tell you plainly."
+    },
+    {
+      "category": "Documents & court",
+      "q": "How do you obtain court case files?",
+      "a": "Under a power of attorney we file a motion to inspect the docket, photograph and index the record, and build arguments or objections from it. Inspection is either bundled into the litigation phase or billed separately."
+    },
+    {
+      "category": "Online & payment",
+      "q": "How are services paid for?",
+      "a": "Billing is handled via invoice and engagement letter: bank transfer for individuals and wire payment for companies. Installments are offered for personal bankruptcy from $100/month. Payments are never requested to personal cards."
+    },
+    {
+      "category": "Online & payment",
+      "q": "Do I need an account to request a consultation?",
+      "a": "No. Guests can call or submit the intake form directly. The client account lets you track submitted requests and review status history."
+    },
+    {
+      "category": "Online & payment",
+      "q": "How confidential is my data?",
+      "a": "Submitted data is protected under our privacy policy and attorney-client privilege. Only specialists assigned to your case can access it."
+    }
+  ]
+}

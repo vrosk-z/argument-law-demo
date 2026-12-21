@@ -1,0 +1,622 @@
+{
+  "brand": {
+    "name": "Argument",
+    "legalName": "Argument LLC",
+    "descriptor": "law firm",
+    "titleSuffix": "Argument Law Firm",
+    "description": "Argument Law Firm: consultations, legal documents, litigation, and business support.",
+    "logoAria": "Argument — home",
+    "address": "1 Demo Street, Example City",
+    "addressShort": "1 Demo Street, Example City",
+    "topbarNotice": "Mon–Fri: 9:00–20:00",
+    "workingHours": "Mon–Fri: 9:00–20:00",
+    "foundedNote": "since 2008"
+  },
+  "nav": {
+    "primaryAria": "Primary navigation",
+    "mobileAria": "Mobile navigation",
+    "breadcrumbsAria": "Breadcrumbs",
+    "quickActionsAria": "Quick actions",
+    "skipToContent": "Skip to content",
+    "home": "Home",
+    "services": "Services",
+    "prices": "Pricing",
+    "lawyers": "Lawyers",
+    "about": "About",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "contacts": "Contacts",
+    "support": "Support",
+    "privacy": "Privacy policy",
+    "offer": "Public offer",
+    "account": "Account",
+    "accountFull": "Client account",
+    "signIn": "Sign in",
+    "register": "Sign up",
+    "consult": "Consult",
+    "call": "Call",
+    "getConsult": "Get consultation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchToLight": "Switch to light theme",
+    "switchToDark": "Switch to dark theme",
+    "langRuAria": "Russian language",
+    "langEnAria": "English language"
+  },
+  "footer": {
+    "about": "Consultations, legal documents, litigation, and business support.",
+    "servicesHeading": "Practice areas",
+    "allServices": "All services",
+    "companyHeading": "Company",
+    "ourLawyers": "Lawyers",
+    "faq": "FAQ",
+    "contactsHeading": "Contacts",
+    "privacy": "Privacy policy",
+    "offer": "Terms",
+    "copyright": "Argument LLC",
+    "disclaimer": "Demo project · MIT · fictional data"
+  },
+  "common": {
+    "details": "Details",
+    "leaveRequest": "Leave a request",
+    "requestConsult": "Request a consultation",
+    "discussTask": "Discuss a case",
+    "allQuestions": "All questions",
+    "allReviews": "All reviews",
+    "allServices": "All services",
+    "allLawyers": "Full team",
+    "fullPriceList": "Full price list",
+    "calculateCost": "Get an estimate",
+    "mostCommon": "Most common",
+    "ratingOutOf": "Rated {rating} out of 5",
+    "reviewsCount": "{count} reviews",
+    "experiencePrefix": "{years} exp.",
+    "casesCount": "{count}+ cases handled",
+    "online": "Available online",
+    "byAppointment": "By appointment",
+    "profileAria": "Profile: {name}",
+    "hotlineHint": "24/7 hotline",
+    "defaultCtaTitle": "Describe your case",
+    "defaultCtaText": "A lawyer replies within 15 minutes, reviews options, and outlines estimated cost.",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "optional": "(optional)",
+    "notSpecified": "Not provided",
+    "statusAccepted": "Received"
+  },
+  "forms": {
+    "nameLabel": "Your name",
+    "namePlaceholder": "How should we address you",
+    "fullNamePlaceholder": "First and last name",
+    "phoneLabel": "Phone",
+    "phonePlaceholder": "+7 (000) 000-00-00",
+    "emailLabel": "Email",
+    "emailPlaceholder": "name@example.com",
+    "commentLabel": "Short summary",
+    "commentPlaceholderHome": "For example: contract review before signing",
+    "commentPlaceholderPage": "Describe what happened and what outcome you need",
+    "messageLabel": "Issue description",
+    "messagePlaceholder": "What happened and on which page",
+    "passwordLabel": "Password",
+    "passwordPlaceholderLogin": "Enter your password",
+    "passwordPlaceholderRegister": "At least 8 characters",
+    "passwordConfirmLabel": "Confirm password",
+    "passwordConfirmPlaceholder": "Repeat password",
+    "rememberMe": "Remember me",
+    "consentPrefix": "I agree to the ",
+    "consentPrivacyLink": "privacy policy",
+    "consentOfferMiddle": " and ",
+    "consentOfferLink": "public offer",
+    "submitConsult": "Send request",
+    "submitSupport": "Send message",
+    "sourceHome": "Home page (EN)",
+    "sourceContacts": "Contacts page (EN)"
+  },
+  "validation": {
+    "invalidFormat": "Invalid request format.",
+    "checkFields": "Please check the form fields and try again.",
+    "nameMin": "Enter your name (at least 2 characters)",
+    "nameMax": "Name is too long",
+    "emailRequired": "Enter an email address",
+    "emailInvalid": "Enter a valid email address",
+    "emailMax": "Email address is too long",
+    "phoneRequired": "Enter a phone number",
+    "phoneInvalid": "Enter a valid phone number",
+    "phoneMax": "Phone number is too long",
+    "commentMin": "Describe your case in more detail (at least 10 characters)",
+    "messageMin": "Describe the issue in more detail (at least 10 characters)",
+    "messageMax": "Message is too long",
+    "passwordRequired": "Enter your password",
+    "passwordMin": "Password must be at least 8 characters",
+    "passwordMax": "Password is too long",
+    "passwordConfirmRequired": "Confirm your password",
+    "passwordsMismatch": "Passwords do not match",
+    "consentRequired": "Consent to data processing is required",
+    "emailTaken": "An account with this email already exists.",
+    "invalidCredentials": "Invalid email or password.",
+    "rateLimited": "Too many sign-in attempts. Wait 15 minutes and try again.",
+    "consultSuccess": "Request received. A lawyer will contact you within 15 minutes.",
+    "consultError": "Could not submit your request. Please try again.",
+    "networkError": "Network error. Check your connection and try again.",
+    "internalError": "Internal server error. Please reload the page later.",
+    "contactsError": "Please check the form fields and try again.",
+    "supportError": "Please check your email and issue description, then try again."
+  },
+  "home": {
+    "metaTitle": "Argument Law Firm",
+    "metaDescription": "Argument Law Firm: consultations, legal documents, litigation, and business support.",
+    "heroTitle": "Lawyers and attorneys online",
+    "heroLead": "Consultations, legal documents, litigation, and business support.",
+    "heroPrimaryBtn": "Request a consultation",
+    "heroSecondaryBtn": "Our team",
+    "heroPoints": ["Consultations from $35", "Reply within 15 minutes", "Initial case assessment"],
+    "consultTitle": "Describe your case",
+    "consultSub": "Describe your situation — a lawyer replies within 15 minutes during business hours.",
+    "stats": [
+      {
+        "value": "18 years",
+        "label": "legal practice since 2008"
+      },
+      {
+        "value": "3,400+",
+        "label": "cases closed"
+      },
+      {
+        "value": "96%",
+        "label": "positive outcomes"
+      },
+      {
+        "value": "24/7",
+        "label": "emergency hotline"
+      }
+    ],
+    "servicesTitle": "Practice areas",
+    "servicesText": "Nine service directions, from initial consultation to court representation.",
+    "conditionsTitle": "How we work",
+    "advantages": [
+      {
+        "title": "Fixed scope fee",
+        "text": "Cost and deliverables are agreed before work starts. Court and notary fees are billed separately."
+      },
+      {
+        "title": "Dedicated specialists",
+        "text": "Each matter goes to a lawyer in that practice area. Complex cases include a partner review."
+      },
+      {
+        "title": "15-minute response",
+        "text": "Requests are accepted 24/7. An on-call attorney handles urgent demo inquiries."
+      },
+      {
+        "title": "Stage reports",
+        "text": "After every hearing, filing, or negotiation round, clients receive a brief written summary."
+      }
+    ],
+    "teamTitle": "Lawyers and attorneys",
+    "teamText": "Eight specialists with 9 to 25 years of practice.",
+    "teamNote": "All attorneys are bar-admitted. Staff complete an internal legal review every year.",
+    "stepsTitle": "Process",
+    "steps": [
+      {
+        "number": "1",
+        "title": "Inquiry",
+        "text": "Requests are accepted 24/7. An on-call attorney handles urgent inquiries."
+      },
+      {
+        "number": "2",
+        "title": "Review",
+        "text": "We examine documents, outline risks, and present available legal options."
+      },
+      {
+        "number": "3",
+        "title": "Agreement",
+        "text": "Scope, timelines, and fees are documented upfront before work begins."
+      },
+      {
+        "number": "4",
+        "title": "Execution",
+        "text": "We draft filings, represent you in court, and report after each milestone."
+      }
+    ],
+    "pricingTitle": "Pricing",
+    "pricingText": "Three engagement formats. Fees are fixed in the agreement before work begins.",
+    "pricingNote": "Court fees, appraisals, and notary charges are paid separately.",
+    "reviewsTitle": "Client reviews",
+    "reviewsText": "Average score 4.9 out of 5 across 870+ reviews.",
+    "faqTitle": "FAQ",
+    "faqText": "Questions about pricing, documents, timelines, and remote work."
+  },
+  "servicesPage": {
+    "metaTitle": "Practice areas",
+    "metaDescription": "Practice areas: family law, criminal defense, civil disputes, real estate, labor, business, inheritance, bankruptcy, and documents.",
+    "heroTitle": "Practice areas",
+    "heroText": "Nine directions for individuals and businesses.",
+    "sectionTitle": "Directions",
+    "sectionText": "Not sure which practice area fits your matter? Start with a consultation.",
+    "helpTitle": "Not sure which service you need?",
+    "helpText": "During a consultation, a lawyer reviews your documents and recommends whether to handle filings yourself, book a single stage, or retain full representation.",
+    "helpBtn": "Book a consultation",
+    "consultIncludesTitle": "What a consultation covers",
+    "consultIncludes": [
+      "Risk assessment and strengths of your position",
+      "Checklist of documents to prepare",
+      "Action plan with estimated timelines",
+      "Transparent cost estimate for next steps"
+    ]
+  },
+  "serviceDetail": {
+    "whenNeeded": "When to involve a lawyer",
+    "whatsIncluded": "What is included",
+    "pricingHeading": "Pricing: {group}",
+    "pricingLink": "Full price list",
+    "pricingNote": "Final cost depends on complexity and document volume. It is agreed before work begins and fixed in the engagement letter. Court and expert fees are separate.",
+    "faqHeading": "Common questions",
+    "sidebarLabel": "Starting at",
+    "sidebarNote": "Initial consultation from $35. Exact quote after reviewing your case.",
+    "sidebarPoints": ["Reply within 15 minutes", "Confidential handling", "Fee fixed in writing"],
+    "otherServices": "Other practice areas",
+    "specialistsTitle": "Practice specialists"
+  },
+  "pricesPage": {
+    "metaTitle": "Pricing",
+    "metaDescription": "Engagement packages and price list across nine legal practice areas.",
+    "heroTitle": "Pricing",
+    "heroText": "Engagement packages and detailed rates across nine practice areas.",
+    "packagesTitle": "Engagement formats",
+    "packagesText": "Single consultations and filings use flat rates. Litigation and complex matters are scoped individually.",
+    "packagesNote": "Court fees, appraisals, and notary charges are separate.",
+    "listTitle": "Price list",
+    "listText": "Filter by category or browse every section. Figures are in USD for illustration.",
+    "tabsAria": "Price list categories",
+    "allTab": "All areas",
+    "moreAboutService": "About this service",
+    "factorsTitle": "What affects cost",
+    "factorsText": "We share an initial range upfront and lock the exact fee after document review.",
+    "factors": [
+      {
+        "title": "Complexity and volume",
+        "text": "Number of documents, parties, court volumes, and required expert assessments."
+      },
+      {
+        "title": "Procedural stage",
+        "text": "Consultation, formal demand, trial court, appeal, and cassation are billed separately."
+      },
+      {
+        "title": "Urgency",
+        "text": "Emergency dispatch, 24-hour drafting, and overnight representation carry a rush multiplier."
+      },
+      {
+        "title": "Location and travel",
+        "text": "Remote work is priced uniformly. In-person travel and out-of-town hearings are quoted separately."
+      }
+    ],
+    "confidenceScore": "4.9 / 5",
+    "confidenceLabel": "average client rating",
+    "confidenceText": "Agreements list exact deliverables. If the scope changes mid-matter, revisions are approved in a written addendum beforehand.",
+    "faqTitle": "Pricing FAQ",
+    "faqText": "How fees are calculated, what is included, and whether extra charges apply.",
+    "ctaTitle": "Get a quote",
+    "ctaText": "Describe your case and a lawyer will outline pricing and timeline."
+  },
+  "lawyersPage": {
+    "metaTitle": "Lawyers and attorneys",
+    "metaDescription": "Team of eight lawyers and attorneys with 9 to 25 years of experience.",
+    "heroTitle": "Lawyers and attorneys",
+    "heroText": "Eight specialists with 9 to 25 years of experience. Four bar-admitted attorneys, 4.9/5 average rating.",
+    "teamTitle": "Team",
+    "teamText": "Not sure who fits your case? Submit a request and we will match you with the right specialist.",
+    "selectionTitle": "How specialists are vetted",
+    "selectionPoints": [
+      {
+        "title": "Education and tenure",
+        "text": "Law degrees from leading universities and at least 9 years of practice. Attorneys maintain bar standing."
+      },
+      {
+        "title": "Courtroom experience",
+        "text": "Specialists appear in hearings directly, build evidentiary records, and track regional precedent."
+      },
+      {
+        "title": "Confidentiality",
+        "text": "Attorney-client privilege, ethics standards, and internal data protection protocols apply to every matter."
+      }
+    ],
+    "ctaTitle": "Need legal advice",
+    "ctaText": "Describe your case and we will pair you with the right specialist."
+  },
+  "lawyerDetail": {
+    "aboutHeading": "Biography",
+    "achievementsHeading": "Key results",
+    "educationHeading": "Education and credentials",
+    "languagesLabel": "Languages: {languages}",
+    "servicesHeading": "Practice areas",
+    "reviewsHeading": "Reviews",
+    "bookBtn": "Book a consultation",
+    "ctaTitle": "Consult with {name}",
+    "ctaText": "The specialist will review your documents, evaluate prospects, and propose next steps."
+  },
+  "aboutPage": {
+    "metaTitle": "About",
+    "metaDescription": "About Argument Law Firm: history, principles, and company details.",
+    "heroTitle": "About Argument",
+    "heroText": "Full-service law practice established in 2008.",
+    "practiceTitle": "Practice overview",
+    "practiceParagraphs": [
+      "Argument started as a criminal defense practice and expanded into family law, inheritance, real estate, employment disputes, corporate arbitration, and bankruptcy. Every matter is assigned to a single lead specialist from consultation through resolution.",
+      "We do not push litigation where negotiation works better. During intake we lay out risks, options, and an action plan tied to documents and statutory deadlines.",
+      "Consultations are available around the clock. For urgent scenarios such as detention, searches, or frozen accounts, an on-call attorney handles overnight inquiries."
+    ],
+    "facts": [
+      {
+        "value": "18 years",
+        "label": "practice since 2008"
+      },
+      {
+        "value": "3,400+",
+        "label": "civil, arbitration, and criminal cases"
+      },
+      {
+        "value": "96%",
+        "label": "positive outcomes"
+      },
+      {
+        "value": "4.9",
+        "label": "average score across 870+ reviews"
+      }
+    ],
+    "principlesTitle": "Working principles",
+    "principles": [
+      "Honest case assessments without guaranteed outcomes",
+      "Fixed scope and fees in writing",
+      "Confidentiality and attorney-client privilege",
+      "Written status report after every stage",
+      "One accountable lawyer assigned per matter"
+    ],
+    "timelineTitle": "Timeline",
+    "timeline": [
+      {
+        "year": "2008",
+        "title": "Practice founded",
+        "text": "Dmitry Sokolov opens a private criminal and civil defense practice in Moscow."
+      },
+      {
+        "year": "2012",
+        "title": "Corporate practice",
+        "text": "Contract work and commercial arbitration launch under Mikhail Gordeev."
+      },
+      {
+        "year": "2016",
+        "title": "Family law group",
+        "text": "Dedicated family and inheritance practice formed under Anna Vereshchagina."
+      },
+      {
+        "year": "2020",
+        "title": "24/7 remote intake",
+        "text": "Online consultations and round-the-clock emergency response roll out nationwide."
+      },
+      {
+        "year": "2024",
+        "title": "3,400 cases",
+        "text": "Bankruptcy and tax dispute teams expand to serve individuals and SMEs."
+      },
+      {
+        "year": "2026",
+        "title": "Eight specialists",
+        "text": "Full-service practice covering nine legal domains."
+      }
+    ],
+    "requisitesTitle": "Company details",
+    "requisitesLegalNameLabel": "Legal name",
+    "requisitesInnLabel": "Tax ID",
+    "requisitesOgrnLabel": "Registration ID",
+    "requisitesAddressLabel": "Registered address",
+    "ctaTitle": "Discuss your case",
+    "ctaText": "Initial intake is free. A lawyer will tell you whether representation makes sense."
+  },
+  "reviewsPage": {
+    "metaTitle": "Client reviews",
+    "metaDescription": "Client reviews across family, criminal, civil, labor, corporate, and bankruptcy cases.",
+    "heroTitle": "Client reviews",
+    "heroText": "Client reviews across our main practice areas. Real outcomes always depend on case facts.",
+    "scoreLabel": "out of 5 across 870+ reviews",
+    "bars": [
+      {
+        "stars": 5,
+        "label": "5 stars",
+        "percent": 91
+      },
+      {
+        "stars": 4,
+        "label": "4 stars",
+        "percent": 7
+      },
+      {
+        "stars": 3,
+        "label": "3 stars",
+        "percent": 2
+      }
+    ],
+    "summaryNote": "Outcomes in each case depend on its specific facts and evidence.",
+    "allTitle": "All reviews",
+    "allText": "Civil, family, employment, criminal, corporate, and bankruptcy stories.",
+    "ctaTitle": "Discuss your case",
+    "ctaText": "Share what happened. A lawyer will evaluate options and outline next steps."
+  },
+  "faqPage": {
+    "metaTitle": "FAQ",
+    "metaDescription": "Answers about pricing, documents, timelines, confidentiality, and remote consultations.",
+    "heroTitle": "Frequently asked questions",
+    "heroText": "About pricing, documents, timelines, confidentiality, and working with a lawyer remotely.",
+    "asideTitle": "Didn't find your answer?",
+    "asideText": "Ask directly. A lawyer responds within 15 minutes during business hours.",
+    "asideBtn": "Ask a question",
+    "asideLinksTitle": "Pages",
+    "asideLinks": [
+      {
+        "href": "/prices",
+        "label": "Pricing and formats"
+      },
+      {
+        "href": "/services",
+        "label": "All practice areas"
+      },
+      {
+        "href": "/lawyers",
+        "label": "Our team"
+      },
+      {
+        "href": "/reviews",
+        "label": "Client reviews"
+      }
+    ],
+    "ctaTitle": "Still have questions",
+    "ctaText": "Describe your situation to see what legal options are available.",
+    "aboutTitle": "About this project",
+    "aboutBody": "Argument Law is an earlier demo built with AI assistance for a fictional law practice. All names, phone numbers, addresses, tax IDs, reviews, and prices are synthetic placeholders. It includes server-side rendering, a service catalog, pricing tables, form validation, authenticated sessions, EN/RU localization, and dark/light themes.",
+    "aboutLicense": "MIT · demo project",
+    "aboutPortfolio": "Portfolio"
+  },
+  "contactsPage": {
+    "metaTitle": "Contacts",
+    "metaDescription": "Contact details for Argument Law Firm: phone, email, office address, and intake form.",
+    "heroTitle": "Contacts",
+    "heroText": "Phone, email, office address, and consultation form.",
+    "phoneLabel": "Phone",
+    "phoneNote": "24/7 hotline",
+    "emailLabel": "Email",
+    "emailNote": "Reply within one business day",
+    "officeLabel": "Office",
+    "officeNote": "Mon–Fri: 9:00–20:00, by appointment",
+    "hoursLabel": "Hours",
+    "hoursValue": "24/7 for urgent matters",
+    "hoursNote": "On-call attorney overnight",
+    "formTitle": "Describe your case",
+    "formText": "A lawyer will confirm details, assess prospects, and list helpful documents.",
+    "sentTitle": "Request received.",
+    "sentText": "A lawyer will reach out within 15 minutes during business hours.",
+    "errorTitle": "Could not send request.",
+    "mapAria": "Office location diagram",
+    "mapSvgAria": "Stylized neighborhood diagram",
+    "directionsTitle": "How to find us",
+    "directions": [
+      "5-minute walk from the nearest metro station",
+      "In-person visits by prior appointment",
+      "Bring photo ID for building entry",
+      "Call upon arrival and we will meet you in the lobby"
+    ],
+    "requisitesTitle": "Company details",
+    "requisitesIds": "Tax ID {inn}, Reg. ID {ogrn}"
+  },
+  "supportPage": {
+    "metaTitle": "Help and technical support",
+    "metaDescription": "Site support: account access, registration issues, and bug reports.",
+    "heroTitle": "Help and technical support",
+    "heroText": "Access recovery, sign-up troubleshooting, and website error reports.",
+    "asideTitle": "Tech support",
+    "asideText": "Write from the email used during sign-up. Replies arrive within one business day.",
+    "writeBtn": "Contact support",
+    "loginBtn": "Go to sign in",
+    "sectionsTitle": "Topics",
+    "sections": [
+      {
+        "id": "login-help",
+        "label": "Cannot sign in"
+      },
+      {
+        "id": "forgot-password",
+        "label": "Forgot password"
+      },
+      {
+        "id": "register-help",
+        "label": "Sign-up issues"
+      },
+      {
+        "id": "site-error",
+        "label": "Website error"
+      },
+      {
+        "id": "support-form",
+        "label": "Write to support"
+      }
+    ],
+    "loginHelpTitle": "Cannot sign in",
+    "loginHelpText": "Check your keyboard layout and Caps Lock. Make sure you are using the exact email address from registration. If you hit the rate limit, wait 15 minutes and try again.",
+    "forgotTitle": "Forgot password",
+    "forgotTextBefore": "For password reset help, send a message to ",
+    "forgotTextAfter": " from your registered email with the subject \"Access recovery\".",
+    "registerHelpTitle": "Sign-up issues",
+    "registerHelpText": "If your email is already registered, sign in or use another address. Passwords must be at least 8 characters and match in both fields. Data processing consent is required.",
+    "registerLink": "Go to sign up",
+    "siteErrorTitle": "Website error",
+    "siteErrorText": "Include the page URL, what you tried to do, and what happened. Mention your browser if the error repeats.",
+    "formTitle": "Contact support",
+    "sentTitle": "Message sent.",
+    "sentText": "We will reply to the provided email within one business day.",
+    "errorTitle": "Could not send message."
+  },
+  "auth": {
+    "asideList": [
+      "Inquiry history and request statuses",
+      "Documents and case reports",
+      "Direct channel to your lawyer"
+    ],
+    "asideNote": "Your data is protected and used only to handle your requests.",
+    "loginMetaTitle": "Sign in",
+    "loginAsideTitle": "Client account",
+    "loginAsideText": "Inquiries, documents, and messages with your lawyer in one place.",
+    "loginTitle": "Sign in",
+    "loginNoAccount": "No account yet? ",
+    "loginRegisterLink": "Sign up",
+    "loginCantSignIn": "Need help signing in?",
+    "loginSubmit": "Sign in",
+    "loginFoot": "Protected connection and encrypted password storage.",
+    "registerMetaTitle": "Sign up",
+    "registerAsideTitle": "Create an account",
+    "registerAsideText": "Track all consultations, services, and documents in one workspace.",
+    "registerTitle": "Create an account",
+    "registerHasAccount": "Already have an account? ",
+    "registerLoginLink": "Sign in",
+    "registerSubmit": "Create account",
+    "registerFoot": "Registration does not create a paid agreement. ",
+    "registerHelpLink": "Need help?"
+  },
+  "account": {
+    "metaTitle": "Client account",
+    "greeting": "Hello, {name}",
+    "heroText": "Your inquiries, services, and documents.",
+    "navAria": "Account sections",
+    "navOverview": "Overview",
+    "navRequests": "My inquiries",
+    "navServices": "Services",
+    "navDocuments": "Documents",
+    "navProfile": "Profile",
+    "logout": "Sign out",
+    "statRequests": "inquiries",
+    "statServices": "active services",
+    "statDocuments": "documents",
+    "requestsTitle": "My inquiries",
+    "newRequestBtn": "New request",
+    "emptyRequestsTitle": "No inquiries yet",
+    "emptyRequestsText": "Describe your case. A lawyer will review it and follow up.",
+    "emptyRequestsBtn": "Submit an inquiry",
+    "servicesTitle": "Services",
+    "servicesNote": "Once an engagement letter is signed, your assigned lawyer, stages, and reports appear here.",
+    "documentsTitle": "Documents",
+    "emptyDocsTitle": "No documents yet",
+    "emptyDocsText": "Drafted claims, notices, and reports appear here after work begins.",
+    "profileTitle": "Profile",
+    "profileName": "Name",
+    "profileEmail": "Email",
+    "profilePhone": "Phone",
+    "profileCreated": "Joined",
+    "profileNoteBefore": "To update contact details, ",
+    "profileNoteLink": "contact us",
+    "profileNoteAfter": "."
+  },
+  "notFound": {
+    "metaTitle": "Page not found",
+    "title": "Page not found",
+    "text": "The link is outdated or mistyped. Return home or pick another section.",
+    "homeBtn": "Home",
+    "servicesBtn": "Services",
+    "contactsBtn": "Contacts"
+  }
+}

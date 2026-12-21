@@ -1,0 +1,85 @@
+{
+  "privacy": {
+    "title": "Privacy policy",
+    "crumb": "Privacy policy",
+    "metaDescription": "Privacy policy for Argument Law Firm.",
+    "updated": "Effective January 1, 2026.",
+    "sections": [
+      {
+        "heading": "1. Overview",
+        "paragraphs": [
+          "This privacy notice describes how the Argument Law Firm website stores form submissions locally. It is provided purely for demonstration.",
+          "By submitting a form, you consent to local storage of the entered fields inside the application database."
+        ]
+      },
+      {
+        "heading": "2. Data stored locally",
+        "paragraphs": ["The app stores only fields you voluntarily enter:"],
+        "list": [
+          "name or salutation entered in a form;",
+          "phone number;",
+          "email address;",
+          "message or brief case summary;",
+          "functional cookies for session authentication, language, and theme preference."
+        ]
+      },
+      {
+        "heading": "3. Purpose",
+        "paragraphs": [
+          "Stored entries power the consultation form, support form, and client account dashboard. No third-party analytics, ads, or external data transfers exist."
+        ]
+      },
+      {
+        "heading": "4. Security controls",
+        "paragraphs": [
+          "Passwords are hashed using a modern password-hashing algorithm, session tokens are stored as SHA-256 hashes in the database, cookies use HttpOnly and SameSite=Lax, and responses enforce strict Content-Security-Policy headers."
+        ]
+      },
+      {
+        "heading": "5. Operator contacts",
+        "paragraphs": [
+          "Argument LLC, 1 Demo Street, Example City, Tax ID 0000000000, Reg. ID 0000000000000, email: demo@argument-law.example."
+        ]
+      }
+    ]
+  },
+  "offer": {
+    "title": "Public offer",
+    "crumb": "Public offer",
+    "metaDescription": "Public offer template for the Argument Law Firm website.",
+    "updated": "Effective January 1, 2026.",
+    "sections": [
+      {
+        "heading": "1. General provisions",
+        "paragraphs": [
+          "This page is a public offer template for Argument LLC. It creates no binding commercial or legal agreement.",
+          "All legal services, rates, specialist biographies, and corporate identifiers on this site are synthetic."
+        ]
+      },
+      {
+        "heading": "2. Illustrative engagement flow",
+        "paragraphs": [
+          "In a real legal practice, work proceeds from intake consultation to document review, written scope agreement, filing and representation, and milestone reporting."
+        ]
+      },
+      {
+        "heading": "3. Billing and expenses (example)",
+        "paragraphs": [
+          "Typical legal retainers are billed by invoice against a signed agreement. Court filing fees, appraisals, notary charges, and travel costs are billed separately."
+        ]
+      },
+      {
+        "heading": "4. Limitation of guarantees",
+        "paragraphs": [
+          "No ethical attorney guarantees a specific court ruling. Outcomes depend on evidence, procedural history, and judicial discretion."
+        ]
+      },
+      {
+        "heading": "5. Form submissions",
+        "paragraphs": [
+          "Submitting an online form does not form an attorney-client relationship; it only inserts a record into the database."
+        ]
+      }
+    ]
+  }
+}

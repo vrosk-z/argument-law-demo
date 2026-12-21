@@ -1,0 +1,258 @@
+[
+  {
+    "slug": "dmitry-sokolov",
+    "name": "Dmitry Sokolov",
+    "role": "Managing partner",
+    "status": "Attorney",
+    "experienceYears": 22,
+    "rating": 5.0,
+    "reviewsCount": 184,
+    "casesCount": 640,
+    "city": "Moscow",
+    "photo": "/img/lawyers/dmitry-sokolov.jpg",
+    "online": true,
+    "specializations": ["Criminal defense", "White-collar crime", "Civil disputes"],
+    "serviceSlugs": ["criminal", "civil"],
+    "education": [
+      "Lomonosov Moscow State University, Faculty of Law, 2003",
+      "Russian Academy of Justice, LL.M. in Criminal Law, 2007"
+    ],
+    "memberships": ["Moscow City Bar Association", "Russian Guild of Advocates"],
+    "languages": ["Russian", "English"],
+    "about": [
+      "Dmitry has handled criminal defense and high-stakes disputes for over twenty years, focusing on economic charges, fraud allegations, official misconduct, and commercial conflicts involving business owners.",
+      "He favors early intervention: building defense strategy before initial questioning and forensic assessments. He attends investigative actions, trial hearings, and appeals personally.",
+      "He leads Argument's criminal defense team on multi-episode matters with heavy documentary records and regularly speaks on litigation practice."
+    ],
+    "achievements": [
+      "180+ cases dismissed at investigation or reclassified",
+      "Defense counsel in 40+ business-related criminal matters",
+      "Appearances across all court tiers, including Supreme Court level"
+    ],
+    "quote": "Strong defense begins at the first interrogation, not in court. Keep a procedural mistake from defining a client's future."
+  },
+  {
+    "slug": "anna-vereshchagina",
+    "name": "Anna Vereshchagina",
+    "role": "Partner, head of family law",
+    "status": "Attorney",
+    "experienceYears": 17,
+    "rating": 4.9,
+    "reviewsCount": 143,
+    "casesCount": 480,
+    "city": "Moscow",
+    "photo": "/img/lawyers/anna-vereshchagina.jpg",
+    "online": true,
+    "specializations": ["Family law", "Inheritance disputes", "Real estate"],
+    "serviceSlugs": ["family", "inheritance", "housing"],
+    "education": [
+      "Kutafin Moscow State Law University, Faculty of Law, 2008",
+      "Institute of Lawyers & Advocates, Family and Inheritance Law, 2011"
+    ],
+    "memberships": ["Moscow City Bar Association", "International Family Law Network"],
+    "languages": ["Russian", "English", "German"],
+    "about": [
+      "Anna focuses on family and estate matters where legal rules intersect closely with personal dynamics. She negotiates calmly to avoid unnecessary escalation while litigating firmly when settlement fails.",
+      "Her practice covers custody disputes and complex asset division including mortgaged properties, business shares, and family-held assets. She frequently drafts mediated settlement agreements.",
+      "In inheritance litigation she builds evidentiary records for restoring missed filing deadlines and contesting wills, including testamentary capacity."
+    ],
+    "achievements": [
+      "300+ family and inheritance cases handled",
+      "100+ out-of-court settlement agreements",
+      "Leads internal child-rights advisory initiatives"
+    ],
+    "quote": "In family disputes, calm precision in recording agreements outperforms raising your voice."
+  },
+  {
+    "slug": "mikhail-gordeev",
+    "name": "Mikhail Gordeev",
+    "role": "Head of corporate and arbitration",
+    "status": "Attorney",
+    "experienceYears": 19,
+    "rating": 4.9,
+    "reviewsCount": 126,
+    "casesCount": 390,
+    "city": "Saint Petersburg",
+    "photo": "/img/lawyers/mikhail-gordeev.jpg",
+    "online": true,
+    "specializations": ["Arbitration disputes", "Contracts", "Shareholder conflicts"],
+    "serviceSlugs": ["business", "civil", "documents"],
+    "education": [
+      "Saint Petersburg State University, Faculty of Law, 2006",
+      "European Humanities University, International Commercial Law, 2010"
+    ],
+    "memberships": ["Saint Petersburg Bar Association", "Arbitration Association"],
+    "languages": ["Russian", "English"],
+    "about": [
+      "Mikhail leads commercial litigation and contract advisory for manufacturers, retailers, and software firms. He evaluates litigation economics before filing, weighing fees against actual collectability.",
+      "He has argued before commercial courts across circuits in debt recovery, transaction challenges, shareholder disputes, and business defamation cases.",
+      "He also builds contract workflows and ongoing retainer programs for growing companies."
+    ],
+    "achievements": [
+      "Over $4.6M recovered for clients",
+      "14 victories overturned or upheld in cassation review",
+      "Author of the internal Risk-Free Contract playbook"
+    ],
+    "quote": "A business lawyer's value is measured by disputes prevented, not lawsuits filed."
+  },
+  {
+    "slug": "sergey-lebedev",
+    "name": "Sergey Lebedev",
+    "role": "Tax and white-collar advisor",
+    "status": "Attorney",
+    "experienceYears": 25,
+    "rating": 5.0,
+    "reviewsCount": 97,
+    "casesCount": 350,
+    "city": "Moscow",
+    "photo": "/img/lawyers/sergey-lebedev.jpg",
+    "online": false,
+    "specializations": ["Tax audits", "Economic crime", "Bankruptcy"],
+    "serviceSlugs": ["business", "criminal", "bankruptcy"],
+    "education": [
+      "Finance Academy, Faculty of Law, 2001",
+      "RANEPA, Tax Law and Audit Control Program, 2014"
+    ],
+    "memberships": ["Moscow City Bar Association", "Tax Law Advisory Council"],
+    "languages": ["Russian"],
+    "about": [
+      "Sergey combines legal and tax expertise to guide companies through desk and field audits, respond to agency demands, and contest assessments with a deep grasp of accounting records.",
+      "In economic criminal cases he works at the intersection of tax audits and criminal procedure, bringing in independent forensic accountants when needed.",
+      "In bankruptcy proceedings he advises both debtors and creditors, including defense against secondary liability claims."
+    ],
+    "achievements": [
+      "Average 60% reduction in disputed tax assessments",
+      "Defense counsel in 30+ tax and economic offense proceedings",
+      "Regular commentator on corporate tax liability"
+    ],
+    "quote": "A tax dispute comes down to records and deadlines. Preparation before the auditor's first question decides it."
+  },
+  {
+    "slug": "elena-kovaleva",
+    "name": "Elena Kovaleva",
+    "role": "Lead real estate and housing lawyer",
+    "status": "Lawyer",
+    "experienceYears": 12,
+    "rating": 4.9,
+    "reviewsCount": 88,
+    "casesCount": 270,
+    "city": "Moscow",
+    "photo": "/img/lawyers/elena-kovaleva.jpg",
+    "online": true,
+    "specializations": ["Real estate", "Developer disputes", "Land law"],
+    "serviceSlugs": ["housing", "labor", "family"],
+    "education": [
+      "HSE University, Faculty of Law, 2013",
+      "HSE Continuing Education, Urban Planning and Land Law, 2016"
+    ],
+    "memberships": ["Association of Lawyers"],
+    "languages": ["Russian", "English"],
+    "about": [
+      "Elena advises on residential and commercial real estate transactions and handles litigation against developers, including title history checks, seller insolvency risks, and encumbrances.",
+      "In court she pursues late-delivery penalties, construction defect remedies, appraisal reviews, and cadastral value reductions, as well as HOA disputes.",
+      "She also advises employers and employees on remote work contracts and reinstatement claims."
+    ],
+    "achievements": [
+      "160+ real estate transactions supported",
+      "Over $660K recovered for homebuyers",
+      "Authored a pre-purchase due diligence checklist"
+    ],
+    "quote": "The best property transaction is the one whose paperwork was checked before any deposit changed hands."
+  },
+  {
+    "slug": "olga-mironova",
+    "name": "Olga Mironova",
+    "role": "Lead labor and inheritance lawyer",
+    "status": "Lawyer",
+    "experienceYears": 11,
+    "rating": 4.9,
+    "reviewsCount": 76,
+    "casesCount": 230,
+    "city": "Kazan",
+    "photo": "/img/lawyers/olga-mironova.jpg",
+    "online": true,
+    "specializations": ["Employment law", "Inheritance", "Family disputes"],
+    "serviceSlugs": ["labor", "inheritance", "family"],
+    "education": [
+      "Kazan Federal University, Faculty of Law, 2014",
+      "Kazan Innovative University, LL.M. in Labor Law, 2016"
+    ],
+    "memberships": ["Association of Lawyers", "Labor Standards Advisory Panel"],
+    "languages": ["Russian", "Tatar"],
+    "about": [
+      "Olga handles wrongful termination, unpaid wage recovery, severance negotiations, and HR compliance audits for small and midsize employers.",
+      "In inheritance matters she restores missed acceptance deadlines, divides estates, and contests wills while pairing litigation prep with family negotiation.",
+      "She works remotely with clients nationwide, drafting filings and coordinating hearings in the respondent's venue."
+    ],
+    "achievements": [
+      "120+ successful employment disputes",
+      "45 employees reinstated to their roles",
+      "Built an HR audit checklist for small teams"
+    ],
+    "quote": "In employment disputes, the clock runs against the worker. Gathering records in the first few days is half the case."
+  },
+  {
+    "slug": "irina-saveleva",
+    "name": "Irina Saveleva",
+    "role": "Contracts and civil disputes lawyer",
+    "status": "Lawyer",
+    "experienceYears": 9,
+    "rating": 4.8,
+    "reviewsCount": 64,
+    "casesCount": 190,
+    "city": "Saint Petersburg",
+    "photo": "/img/lawyers/irina-saveleva.jpg",
+    "online": true,
+    "specializations": ["Contracts", "Consumer protection", "Civil disputes"],
+    "serviceSlugs": ["documents", "civil", "business"],
+    "education": [
+      "Saint Petersburg State University, Faculty of Law, 2016",
+      "Saint Petersburg State University, LL.M. in Civil Law, 2018"
+    ],
+    "memberships": ["Association of Lawyers"],
+    "languages": ["Russian", "English"],
+    "about": [
+      "Irina manages contract drafting and redlining for supply, services, construction, lease, and NDA agreements, translating commercial deals into clear, enforceable clauses.",
+      "In civil practice she focuses on consumer claims, receivables, and damages, resolving most matters through structured pre-suit demands.",
+      "She prepares filing packages for courts and agencies and advises clients remotely through signing."
+    ],
+    "achievements": [
+      "500+ contracts drafted and reviewed",
+      "70%+ of consumer claims settled pre-suit",
+      "Maintains the firm's internal contract clause library"
+    ],
+    "quote": "A contract is an instruction manual for a future dispute. Clear language leaves less room to argue."
+  },
+  {
+    "slug": "artem-novikov",
+    "name": "Artem Novikov",
+    "role": "Bankruptcy and corporate lawyer",
+    "status": "Lawyer",
+    "experienceYears": 10,
+    "rating": 4.9,
+    "reviewsCount": 71,
+    "casesCount": 210,
+    "city": "Moscow",
+    "photo": "/img/lawyers/artem-novikov.jpg",
+    "online": true,
+    "specializations": ["Bankruptcy", "Corporate law", "Tax disputes"],
+    "serviceSlugs": ["bankruptcy", "business", "documents"],
+    "education": [
+      "Russian State University of Justice, Faculty of Law, 2015",
+      "Russian State University of Justice, LL.M. in Insolvency Law, 2017"
+    ],
+    "memberships": ["Association of Lawyers"],
+    "languages": ["Russian", "English"],
+    "about": [
+      "Artem guides individuals and companies through insolvency filings: checking eligibility, auditing three years of prior transactions, and selecting between court and out-of-court tracks.",
+      "In corporate work he handles company formation, registry amendments, dissolutions, and responses to regulatory inquiries.",
+      "He oversees deadline tracking and document templates across the bankruptcy practice."
+    ],
+    "achievements": [
+      "130+ insolvency proceedings completed",
+      "30+ secondary liability defense matters",
+      "Designed automated procedural deadline tracking"
+    ],
+    "quote": "Bankruptcy is a deadline-driven project. Clients need a clear roadmap and status updates, not promises."
+  }
+]

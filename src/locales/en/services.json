@@ -1,0 +1,424 @@
+[
+  {
+    "slug": "family",
+    "title": "Family law",
+    "shortTitle": "Family law",
+    "icon": "family",
+    "tagline": "Divorce, property division, alimony, and child custody disputes",
+    "priceFrom": "from $35",
+    "summary": "Divorce, property division, alimony, child custody disputes, and prenuptial agreements.",
+    "intro": [
+      "Family disputes often combine several issues at once: divorce, property division, child support, and parenting agreements. We map out the sequence and prepare tailored filings for your situation."
+    ],
+    "includes": [
+      "Review of prenuptial agreements, income records, and marital assets",
+      "Drafting property division or prenuptial agreements",
+      "Petitions for divorce, child support, and custody arrangements",
+      "Courtroom representation across all hearings",
+      "Settlement agreement drafting and enforcement tracking",
+      "Enforcement assistance for alimony and asset orders"
+    ],
+    "situations": [
+      "A spouse is hiding income or transferring assets to relatives",
+      "You need a streamlined divorce and fair asset split",
+      "Child support is unpaid or visitation is obstructed",
+      "Mortgages or business equity require valuation and division",
+      "A prenuptial or settlement agreement needs to be contested"
+    ],
+    "faq": [
+      {
+        "q": "Can divorce proceed without a court hearing?",
+        "a": "When there are no minor children or property disputes, administrative filing is available. Otherwise a court petition is filed — we prepare documents and can appear on your behalf remotely where allowed."
+      },
+      {
+        "q": "How is premarital or personal property treated?",
+        "a": "Assets owned before marriage or bought strictly with documented personal funds are generally excluded from division. Proof of source is key, so we gather bank statements and receipts upfront."
+      },
+      {
+        "q": "How long does property division litigation take?",
+        "a": "Straightforward first-instance cases take roughly 2–4 months. Complex appraisals, bank subpoenas, or counterclaims can extend timelines to 6–9 months."
+      },
+      {
+        "q": "What can be done about unpaid child support?",
+        "a": "We calculate arrears, file for a payment order or enforcement judgment, and coordinate statutory restrictions through enforcement officers."
+      }
+    ],
+    "lawyerSlugs": ["anna-vereshchagina", "olga-mironova"]
+  },
+  {
+    "slug": "criminal",
+    "title": "Criminal defense",
+    "shortTitle": "Criminal defense",
+    "icon": "shield",
+    "tagline": "Defense counsel from initial detention through appeal",
+    "priceFrom": "from $60",
+    "summary": "Representation during inquiries, investigations, and court hearings with 24/7 intake.",
+    "intro": [
+      "Early procedural steps shape the outcome of criminal matters. Defense counsel can join during preliminary inquiry, detention, investigation, or trial to review files, submit motions, and file appeals."
+    ],
+    "includes": [
+      "Emergency attorney dispatch for detention, searches, or questioning",
+      "Detention facility visits and procedural rights briefings",
+      "Evidence collection and evidentiary motions",
+      "Attendance at investigative actions and court hearings",
+      "Review of forensic reports and requests for independent re-testing",
+      "Appeals of investigative actions and trial judgments"
+    ],
+    "situations": [
+      "Detention, search, or summons for witness questioning",
+      "Preliminary inquiry following a police report",
+      "Economic or white-collar criminal investigation",
+      "Challenging pretrial detention or bail terms",
+      "Extended investigation requiring courtroom defense strategy",
+      "Appellate or cassation challenge of a conviction"
+    ],
+    "faq": [
+      {
+        "q": "When can a defense attorney join a case?",
+        "a": "Immediately at preliminary inquiry, first questioning, detention, or formal charging. Earlier involvement widens options to address procedural issues."
+      },
+      {
+        "q": "Does defense pricing depend on charge severity?",
+        "a": "Yes — category, number of counts, record volume, and stage all affect scope. After initial review, the stage fee is fixed in writing."
+      },
+      {
+        "q": "Can I hire an attorney for a single questioning session?",
+        "a": "Yes, standalone representation is available, though multi-stage defense keeps strategy consistent across the entire investigation."
+      },
+      {
+        "q": "Can an attorney guarantee dismissal?",
+        "a": "No ethical lawyer guarantees an outcome. We guarantee full execution: file analysis, timely motions, attendance, and appeals of violations."
+      }
+    ],
+    "lawyerSlugs": ["dmitry-sokolov", "sergey-lebedev"]
+  },
+  {
+    "slug": "civil",
+    "title": "Civil disputes & debt recovery",
+    "shortTitle": "Civil disputes",
+    "icon": "scales",
+    "tagline": "Debt recovery, damages, and consumer protection",
+    "priceFrom": "from $35",
+    "summary": "Debt collection, damages, consumer claims, contract disputes, and enforcement.",
+    "intro": [
+      "We represent individuals and businesses in general jurisdiction courts: unpaid debts, property damage, consumer claims, voidable transactions, and post-judgment enforcement."
+    ],
+    "includes": [
+      "Case merits evaluation and damages calculation",
+      "Pre-suit demand letters and settlement negotiations",
+      "Claims, complaints, and defense responses",
+      "Evidence gathering and procedural motions",
+      "Trial, appellate, and cassation representation",
+      "Judgment enforcement support"
+    ],
+    "situations": [
+      "Borrower defaults on a written promissory note or loan",
+      "Vendor breaches delivery or service terms",
+      "Auto accident or property damage dispute",
+      "Seller refuses refund for defective goods",
+      "Challenging an invalid transaction or unjust enrichment",
+      "Court judgment remains unenforced"
+    ],
+    "faq": [
+      {
+        "q": "Is a pre-suit demand letter mandatory?",
+        "a": "Many commercial and consumer claims require formal written notice before filing. Even when optional, a well-crafted demand often resolves the debt without trial."
+      },
+      {
+        "q": "Can undisputed debts be collected without hearings?",
+        "a": "Summary payment orders handle undisputed claims quickly without live hearings. If the debtor objects, the matter proceeds as a standard lawsuit."
+      },
+      {
+        "q": "What if the debtor appears to lack assets?",
+        "a": "We inspect prior asset transfers, accounts, and income, seeking account freezes and challenging suspicious transfers where supported by law."
+      },
+      {
+        "q": "What does court representation cost?",
+        "a": "Drafting a claim plus one hearing starts at $150; full first-instance representation starts at $450. Final fees are locked before filing."
+      }
+    ],
+    "lawyerSlugs": ["mikhail-gordeev", "irina-saveleva"]
+  },
+  {
+    "slug": "housing",
+    "title": "Housing & land law",
+    "shortTitle": "Real estate & HOA",
+    "icon": "home",
+    "tagline": "Property due diligence, developer disputes, and land matters",
+    "priceFrom": "from $35",
+    "summary": "Real estate due diligence, developer and HOA disputes, privatization, and land matters.",
+    "intro": [
+      "We verify title records before closing, pursue late-delivery and defect claims against developers, handle HOA billing disputes, and resolve land boundary and valuation cases."
+    ],
+    "includes": [
+      "Title history review and encumbrance checks",
+      "Purchase, sale, and mortgage closing support",
+      "Developer notices and lawsuits for delays or defects",
+      "HOA and utility overbilling disputes",
+      "Eviction, occupancy rights, and property division",
+      "Boundary disputes and tax appraisal appeals"
+    ],
+    "situations": [
+      "Buying a mortgaged apartment and checking title risks",
+      "Developer misses handover date or leaves defects unfixed",
+      "HOA charges unsupported fees or assessments",
+      "Disputes over shared occupancy or access",
+      "Title registration or parcel subdivision needed",
+      "Inflated cadastral appraisal raises property taxes"
+    ],
+    "faq": [
+      {
+        "q": "What does title due diligence include?",
+        "a": "We inspect deeds, registry extracts, ownership chain, registered occupants, liens, and potential third-party claims, delivering a written risk memo."
+      },
+      {
+        "q": "Can developer penalties be recovered out of court?",
+        "a": "Yes — a formal notice is required and some developers settle voluntarily. Otherwise court claims can include statutory penalties and legal costs."
+      },
+      {
+        "q": "How long do HOA billing disputes take?",
+        "a": "Documented billing disputes generally resolve in 2–3 months unless building-wide technical expertise is required."
+      },
+      {
+        "q": "Can property appraisals be appealed independently?",
+        "a": "Yes, though valuation reports and statutory filing rules require precision. We coordinate appraisals and represent you before boards or courts."
+      }
+    ],
+    "lawyerSlugs": ["elena-kovaleva", "anna-vereshchagina"]
+  },
+  {
+    "slug": "labor",
+    "title": "Employment law",
+    "shortTitle": "Employment law",
+    "icon": "briefcase",
+    "tagline": "Wrongful termination, unpaid wages, and HR compliance",
+    "priceFrom": "from $35",
+    "summary": "Wrongful termination, unpaid wages, labor disputes, and HR documentation.",
+    "intro": [
+      "We represent employees facing wrongful dismissal or unpaid wages and help employers audit HR contracts and procedures. Statutory deadlines in labor disputes are short, so acting promptly matters."
+    ],
+    "includes": [
+      "Termination review and severance calculation",
+      "Employer demand letters and exit negotiations",
+      "Lawsuits for reinstatement and back pay",
+      "Courtroom representation in employment disputes",
+      "HR documentation audits and policy reviews",
+      "Drafting employment agreements and internal policies"
+    ],
+    "situations": [
+      "Terminated or pushed into mutual separation unfairly",
+      "Employer withholds wages, overtime, or bonuses",
+      "Final payout or work records delayed at exit",
+      "Pressured to resign without severance",
+      "Employer needs compliant offboarding for a sensitive role",
+      "Internal HR templates have not been audited recently"
+    ],
+    "faq": [
+      {
+        "q": "What are the filing deadlines for termination disputes?",
+        "a": "Deadlines are tight — typically one month for reinstatement claims, three months for general labor violations, and one year for unpaid wages."
+      },
+      {
+        "q": "Should I sign a mutual separation agreement immediately?",
+        "a": "Avoid signing before a legal review, especially if severance feels low. Terms can often be negotiated upward before execution."
+      },
+      {
+        "q": "Are bonuses included in compensation calculations?",
+        "a": "Regular bonuses and allowances written into compensation policies are generally counted when calculating back pay or damages."
+      },
+      {
+        "q": "What does an HR audit deliver for employers?",
+        "a": "It surfaces missing signatures, outdated clauses, and procedural gaps that trigger reinstatement risk, plus a prioritized fix checklist."
+      }
+    ],
+    "lawyerSlugs": ["olga-mironova", "elena-kovaleva"]
+  },
+  {
+    "slug": "business",
+    "title": "Corporate & arbitration",
+    "shortTitle": "Corporate & B2B",
+    "icon": "contract",
+    "tagline": "Contracts, commercial disputes, tax audits, and retainers",
+    "priceFrom": "from $50",
+    "summary": "Contracts, B2B receivables, arbitration courts, tax audits, and retainer support.",
+    "intro": [
+      "We support companies and founders across contract drafting, commercial disputes, arbitration, tax audit responses, and corporate governance — either per project or on monthly retainers."
+    ],
+    "includes": [
+      "Contract drafting, redlining, and negotiation riders",
+      "Counterparty vetting and deal closing support",
+      "Pre-suit demands and commercial arbitration",
+      "Tax audit response strategy and filings",
+      "Entity formation, amendments, and dissolution",
+      "Monthly retainer plans: Start, Business, and Premium"
+    ],
+    "situations": [
+      "Counterparty fails to pay an invoice or misses delivery",
+      "Need contract risk review before signing",
+      "Tax authority sends a document demand or audit notice",
+      "Forming an entity or updating corporate registry filings",
+      "Shareholder or partner governance deadlock",
+      "Need ongoing legal counsel without full-time headcount"
+    ],
+    "faq": [
+      {
+        "q": "How do monthly retainers differ from one-off work?",
+        "a": "Retainers include predictable monthly allowances for advice, contract reviews, and demands at a fixed rate. Major litigation is scoped separately."
+      },
+      {
+        "q": "Do you serve companies outside Moscow?",
+        "a": "Yes. Advisory and drafting run remotely while court appearances are handled directly or through supervised regional counsel."
+      },
+      {
+        "q": "What does commercial arbitration cost?",
+        "a": "Simplified proceedings start at $450; standard first-instance representation starts at $670. Exact fees depend on claim size and complexity."
+      },
+      {
+        "q": "Can we start a retainer without a prior legal audit?",
+        "a": "Yes, though starting with a brief audit highlights high-risk legacy contracts and missed filing obligations early."
+      }
+    ],
+    "lawyerSlugs": ["mikhail-gordeev", "artem-novikov", "sergey-lebedev"]
+  },
+  {
+    "slug": "inheritance",
+    "title": "Inheritance & wills",
+    "shortTitle": "Inheritance",
+    "icon": "scroll",
+    "tagline": "Estate filings, missed deadlines, and contested wills",
+    "priceFrom": "from $35",
+    "summary": "Estate registration, restoring missed deadlines, contesting wills, and asset division.",
+    "intro": [
+      "We help heirs claim estates, restore missed acceptance deadlines, challenge defective wills, and divide inherited property smoothly or through litigation."
+    ],
+    "includes": [
+      "Review of probate files, wills, and estate assets",
+      "Drafting wills, gift deeds, and estate agreements",
+      "Filings to accept estates or restore deadlines",
+      "Claims contesting wills or recognizing ownership",
+      "Division of inherited real estate and shares",
+      "Title registration support after probate"
+    ],
+    "situations": [
+      "Six-month estate filing deadline was missed",
+      "Other heirs concealed or transferred assets",
+      "Concerns about capacity when a will was signed",
+      "Will contains formal errors or was later revoked",
+      "Estate carries debts or mortgage obligations",
+      "Real estate or business equity must be split among heirs"
+    ],
+    "faq": [
+      {
+        "q": "How long do heirs have to claim an estate?",
+        "a": "Generally six months from opening. Missed deadlines may be restored in court for documented good cause if pursued promptly."
+      },
+      {
+        "q": "On what grounds can a will be contested?",
+        "a": "Lack of testamentary capacity, undue influence, or notarization defects. These cases rely on medical records, witnesses, and expert opinions."
+      },
+      {
+        "q": "Are heirs liable for estate debts?",
+        "a": "Liability is capped at the value of inherited assets. Reviewing liabilities before acceptance helps decide whether to disclaim."
+      },
+      {
+        "q": "Can a will be drafted remotely?",
+        "a": "Yes, drafting and clause review run online; formal execution is completed before a notary."
+      }
+    ],
+    "lawyerSlugs": ["anna-vereshchagina", "olga-mironova"]
+  },
+  {
+    "slug": "bankruptcy",
+    "title": "Bankruptcy & debt relief",
+    "shortTitle": "Bankruptcy",
+    "icon": "bankruptcy",
+    "tagline": "Personal and corporate insolvency representation",
+    "priceFrom": "from $900",
+    "summary": "Personal and business bankruptcy filings from eligibility review to final discharge.",
+    "intro": [
+      "We assess insolvency eligibility, audit three years of prior transactions, and guide individuals, sole proprietors, and companies from petition drafting to discharge."
+    ],
+    "includes": [
+      "Free initial eligibility consultation",
+      "Three-year transaction audit and risk review",
+      "Bankruptcy petition and complete court filing packet",
+      "Coordination with trustees and creditors",
+      "Protection from improper collection pressure",
+      "Representation through asset liquidation to discharge"
+    ],
+    "situations": [
+      "Debts exceed payment capacity with extended arrears",
+      "Income cannot cover loans and credit balances",
+      "Collection calls or wage garnishments disrupt work",
+      "Primary residence or mortgaged home needs risk analysis",
+      "Sole proprietor closing business with residual debt",
+      "Directors facing secondary liability claims"
+    ],
+    "faq": [
+      {
+        "q": "Who qualifies for personal bankruptcy?",
+        "a": "Individuals unable to meet obligations due to objective events such as job loss, illness, or business decline. Good-faith disclosure of assets is mandatory."
+      },
+      {
+        "q": "How much does end-to-end personal bankruptcy cost?",
+        "a": "Pricing starts at $900 with installment options from $100/month, excluding statutory filing, publication, and trustee fees."
+      },
+      {
+        "q": "Is a primary residence protected?",
+        "a": "Unencumbered primary residences generally carry statutory protection. Mortgaged or luxury properties require individualized analysis."
+      },
+      {
+        "q": "Is out-of-court filing available?",
+        "a": "Where statutory debt and closed-enforcement criteria are met, administrative filing avoids court costs. We verify eligibility first."
+      }
+    ],
+    "lawyerSlugs": ["artem-novikov", "sergey-lebedev"]
+  },
+  {
+    "slug": "documents",
+    "title": "Contracts & legal documents",
+    "shortTitle": "Documents",
+    "icon": "document",
+    "tagline": "Drafting, redlining, and legal document review",
+    "priceFrom": "from $20",
+    "summary": "Drafting, review, and revision of agreements, powers of attorney, and formal claims.",
+    "intro": [
+      "We draft and review contracts, powers of attorney, NDAs, and formal notices tailored to your deal, highlighting risks and proposing actionable redlines."
+    ],
+    "includes": [
+      "Legal risk review of contracts, riders, and POAs",
+      "Custom contract drafting from scratch",
+      "Redline memos and negotiation support",
+      "Filing packets for courts and agencies",
+      "NDAs, confidentiality, and non-compete agreements",
+      "Execution and signing support"
+    ],
+    "situations": [
+      "Signing an agreement with a new vendor or client",
+      "Need service, supply, lease, or construction templates",
+      "Counterparty sent one-sided draft terms",
+      "Need a special-purpose power of attorney",
+      "Preparing formal packets for agencies or courts",
+      "Setting up confidentiality terms prior to talks"
+    ],
+    "faq": [
+      {
+        "q": "How does review differ from custom drafting?",
+        "a": "Review audits an existing draft for risks and non-standard clauses; drafting builds the document from scratch around your transaction."
+      },
+      {
+        "q": "How fast are contracts turned around?",
+        "a": "Simple agreements take 1–2 business days; complex multi-party deals take 3–5 business days. Expedited delivery is quoted upfront."
+      },
+      {
+        "q": "Is document review free?",
+        "a": "Initial scoping happens during intake. Written redline reviews start at $20 per document."
+      },
+      {
+        "q": "Can counsel sign documents on my behalf?",
+        "a": "Only under a specific power of attorney defining exact authority and transaction limits."
+      }
+    ],
+    "lawyerSlugs": ["irina-saveleva", "mikhail-gordeev"]
+  }
+]

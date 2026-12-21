@@ -1,0 +1,563 @@
+{
+  "packages": [
+    {
+      "slug": "consultation",
+      "name": "Consultation",
+      "price": "from $35",
+      "priceNote": "up to 60 min",
+      "description": "One-time session: case review, action plan, and written summary.",
+      "features": [
+        "Phone, video, or office meeting",
+        "Review of up to 5 documents",
+        "Written summary with next steps",
+        "3-day follow-up questions",
+        "10% off document drafting"
+      ]
+    },
+    {
+      "slug": "standard",
+      "name": "Standard",
+      "price": "from $150",
+      "priceNote": "per stage or document",
+      "description": "Document preparation and single-stage representation in court.",
+      "highlighted": true,
+      "features": [
+        "Legal analysis and evidence prep",
+        "Claim, lawsuit, or formal notice",
+        "One court hearing representation",
+        "Procedural deadline tracking",
+        "Status report after each stage"
+      ]
+    },
+    {
+      "slug": "premium",
+      "name": "Full case",
+      "price": "from $1,650",
+      "priceNote": "end-to-end case",
+      "description": "Complex matters handled by a lead attorney and legal team through trial.",
+      "features": [
+        "Dedicated attorney and team",
+        "Defense strategy and risk scenarios",
+        "Full first-instance court coverage",
+        "On-site agency and court visits",
+        "24/7 direct counsel contact",
+        "Weekly progress reports"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "slug": "family",
+      "title": "Family law",
+      "intro": "Divorce, property division, child support, custody disputes, and prenuptial agreements. Initial assessment during intake.",
+      "items": [
+        {
+          "name": "Spoken family law consultation",
+          "price": "from $35"
+        },
+        {
+          "name": "Case assessment and document review (up to 10 pages)",
+          "price": "$45"
+        },
+        {
+          "name": "Written legal opinion on a family matter",
+          "price": "from $65"
+        },
+        {
+          "name": "Urgent consultation (reply within 2 hours)",
+          "price": "from $70"
+        },
+        {
+          "name": "Prenuptial agreement drafting",
+          "price": "from $90"
+        },
+        {
+          "name": "Marital property division agreement",
+          "price": "from $110"
+        },
+        {
+          "name": "Divorce petition drafting",
+          "price": "$80"
+        },
+        {
+          "name": "Child support claim drafting",
+          "price": "$80"
+        },
+        {
+          "name": "Property division lawsuit drafting",
+          "price": "from $110"
+        },
+        {
+          "name": "Parental rights petition drafting",
+          "price": "from $110"
+        },
+        {
+          "name": "Single court hearing representation",
+          "price": "from $150"
+        },
+        {
+          "name": "Child visitation dispute handling",
+          "price": "from $390"
+        },
+        {
+          "name": "First-instance family court representation",
+          "price": "from $500"
+        },
+        {
+          "name": "Turnkey divorce and asset division",
+          "price": "from $900",
+          "note": "Depends on asset complexity and number of hearings."
+        }
+      ]
+    },
+    {
+      "slug": "criminal",
+      "title": "Criminal defense",
+      "intro": "Defense from initial detention through appeal. 24/7 line for inquiries and visits.",
+      "items": [
+        {
+          "name": "Attorney consultation (up to 60 min)",
+          "price": "from $60"
+        },
+        {
+          "name": "Urgent detention or search consultation",
+          "price": "from $90"
+        },
+        {
+          "name": "Case file review and written strategy memo",
+          "price": "from $135"
+        },
+        {
+          "name": "Emergency attorney dispatch",
+          "price": "from $170"
+        },
+        {
+          "name": "Detention facility visit",
+          "price": "from $170"
+        },
+        {
+          "name": "Single investigative action attendance",
+          "price": "from $225"
+        },
+        {
+          "name": "Preliminary inquiry defense",
+          "price": "from $450"
+        },
+        {
+          "name": "Pretrial investigation defense",
+          "price": "from $670/mo"
+        },
+        {
+          "name": "First-instance trial defense",
+          "price": "from $900/mo"
+        },
+        {
+          "name": "Appellate defense representation",
+          "price": "from $1,000"
+        },
+        {
+          "name": "Cassation defense representation",
+          "price": "from $1,350"
+        },
+        {
+          "name": "Economic and tax crime defense",
+          "price": "from $2,000/mo"
+        },
+        {
+          "name": "Combined investigation + trial defense",
+          "price": "from $3,350"
+        }
+      ]
+    },
+    {
+      "slug": "civil",
+      "title": "Civil disputes & debt recovery",
+      "intro": "Debt collection, damages recovery, consumer protection, transaction challenges, and enforcement.",
+      "items": [
+        {
+          "name": "Civil dispute consultation",
+          "price": "from $35"
+        },
+        {
+          "name": "Document review and merits evaluation",
+          "price": "from $45"
+        },
+        {
+          "name": "Pre-suit demand letter",
+          "price": "from $40"
+        },
+        {
+          "name": "Lawsuit complaint or defense answer",
+          "price": "from $70"
+        },
+        {
+          "name": "Summary payment order filing",
+          "price": "from $65"
+        },
+        {
+          "name": "Appellate or cassation brief drafting",
+          "price": "from $110"
+        },
+        {
+          "name": "Single court hearing representation",
+          "price": "from $150"
+        },
+        {
+          "name": "Simplified procedure representation",
+          "price": "from $170"
+        },
+        {
+          "name": "First-instance civil trial representation",
+          "price": "from $450"
+        },
+        {
+          "name": "Appeal or cassation representation",
+          "price": "from $280"
+        },
+        {
+          "name": "Turnkey promissory note debt recovery",
+          "price": "from $170"
+        },
+        {
+          "name": "Traffic accident damages claim",
+          "price": "from $335"
+        },
+        {
+          "name": "Consumer refund and penalty claim",
+          "price": "from $170"
+        },
+        {
+          "name": "Voidable transaction lawsuit",
+          "price": "from $280"
+        },
+        {
+          "name": "Post-judgment enforcement support",
+          "price": "from $135"
+        }
+      ]
+    },
+    {
+      "slug": "housing",
+      "title": "Housing & land law",
+      "intro": "Real estate closings, developer and HOA litigation, occupancy rights, and land valuation.",
+      "items": [
+        {
+          "name": "Housing or land law consultation",
+          "price": "from $35"
+        },
+        {
+          "name": "Contract and title record review",
+          "price": "from $45"
+        },
+        {
+          "name": "Full real estate due diligence",
+          "price": "from $110"
+        },
+        {
+          "name": "Apartment purchase closing support",
+          "price": "from $170"
+        },
+        {
+          "name": "Formal delay notice to developer",
+          "price": "from $80"
+        },
+        {
+          "name": "Developer penalty or defect lawsuit",
+          "price": "from $150"
+        },
+        {
+          "name": "Full developer litigation handling",
+          "price": "from $560"
+        },
+        {
+          "name": "Property privatization filing",
+          "price": "from $140"
+        },
+        {
+          "name": "Occupancy or eviction lawsuit",
+          "price": "from $170"
+        },
+        {
+          "name": "HOA or utility billing dispute",
+          "price": "from $280"
+        },
+        {
+          "name": "Cadastral valuation appeal",
+          "price": "from $280"
+        },
+        {
+          "name": "Land boundary correction dispute",
+          "price": "from $335"
+        }
+      ]
+    },
+    {
+      "slug": "labor",
+      "title": "Employment law",
+      "intro": "Wrongful termination, unpaid wages, HR compliance audits, and workplace disputes.",
+      "items": [
+        {
+          "name": "Employment law consultation",
+          "price": "from $35"
+        },
+        {
+          "name": "Wrongful termination strategy review",
+          "price": "from $60"
+        },
+        {
+          "name": "Formal demand letter to employer",
+          "price": "from $50"
+        },
+        {
+          "name": "Reinstatement lawsuit drafting",
+          "price": "from $110"
+        },
+        {
+          "name": "Unpaid wages and damages claim",
+          "price": "from $110"
+        },
+        {
+          "name": "First-instance labor court representation",
+          "price": "from $335"
+        },
+        {
+          "name": "Employer HR documentation audit",
+          "price": "from $170"
+        },
+        {
+          "name": "Employment contract or job description drafting",
+          "price": "from $65"
+        }
+      ]
+    },
+    {
+      "slug": "business",
+      "title": "Corporate & arbitration",
+      "intro": "Commercial contracts, B2B receivables, arbitration courts, tax audits, and monthly retainers.",
+      "items": [
+        {
+          "name": "Business legal consultation",
+          "price": "from $50"
+        },
+        {
+          "name": "Written corporate legal opinion",
+          "price": "from $65"
+        },
+        {
+          "name": "Counterparty due diligence check",
+          "price": "from $55"
+        },
+        {
+          "name": "Contract review with redline memo",
+          "price": "from $80"
+        },
+        {
+          "name": "Custom business contract drafting",
+          "price": "from $110"
+        },
+        {
+          "name": "Pre-suit demand and negotiation",
+          "price": "from $90"
+        },
+        {
+          "name": "Commercial arbitration claim drafting",
+          "price": "from $150"
+        },
+        {
+          "name": "B2B receivables demand + claim packet",
+          "price": "from $150"
+        },
+        {
+          "name": "Arbitration representation (simplified)",
+          "price": "from $450"
+        },
+        {
+          "name": "Arbitration representation (standard)",
+          "price": "from $670"
+        },
+        {
+          "name": "Tax audit response and defense",
+          "price": "from $280"
+        },
+        {
+          "name": "Regulatory inspection support",
+          "price": "from $135"
+        },
+        {
+          "name": "Shareholder / corporate dispute",
+          "price": "from $560"
+        },
+        {
+          "name": "Turnkey company formation",
+          "price": "from $90"
+        },
+        {
+          "name": "Corporate registry amendments",
+          "price": "from $110"
+        },
+        {
+          "name": "Company dissolution filing",
+          "price": "from $280"
+        },
+        {
+          "name": "Monthly retainer — Start plan",
+          "price": "$220/mo"
+        },
+        {
+          "name": "Monthly retainer — Business plan",
+          "price": "$555/mo"
+        },
+        {
+          "name": "Monthly retainer — Premium plan",
+          "price": "from $1,350/mo"
+        }
+      ]
+    },
+    {
+      "slug": "inheritance",
+      "title": "Inheritance & wills",
+      "intro": "Estate administration, missed filing deadlines, contested wills, and asset division.",
+      "items": [
+        {
+          "name": "Inheritance consultation",
+          "price": "from $35"
+        },
+        {
+          "name": "Probate file and document review",
+          "price": "from $45"
+        },
+        {
+          "name": "Will drafting",
+          "price": "from $65"
+        },
+        {
+          "name": "Gift deed or annuity agreement",
+          "price": "from $90"
+        },
+        {
+          "name": "Restoring missed estate deadline",
+          "price": "from $170"
+        },
+        {
+          "name": "Contesting a will in court",
+          "price": "from $280"
+        },
+        {
+          "name": "Inherited asset division dispute",
+          "price": "from $280"
+        },
+        {
+          "name": "Notary probate representation",
+          "price": "from $170"
+        }
+      ]
+    },
+    {
+      "slug": "bankruptcy",
+      "title": "Bankruptcy & debt relief",
+      "intro": "Personal and corporate insolvency filings. Initial eligibility review is free.",
+      "items": [
+        {
+          "name": "Initial bankruptcy eligibility review",
+          "price": "free"
+        },
+        {
+          "name": "Out-of-court insolvency eligibility check",
+          "price": "from $25"
+        },
+        {
+          "name": "Court bankruptcy petition drafting",
+          "price": "from $90"
+        },
+        {
+          "name": "Supporting filing packet assembly",
+          "price": "from $110"
+        },
+        {
+          "name": "Turnkey personal bankruptcy",
+          "price": "from $900",
+          "note": "Installments from $100/mo available."
+        },
+        {
+          "name": "Turnkey sole proprietor bankruptcy",
+          "price": "from $1,120"
+        },
+        {
+          "name": "Corporate bankruptcy filing",
+          "price": "from $1,680"
+        },
+        {
+          "name": "Debt restructuring plan",
+          "price": "from $1,000"
+        },
+        {
+          "name": "Asset liquidation phase support",
+          "price": "from $170/mo"
+        },
+        {
+          "name": "Challenging debtor asset transfers",
+          "price": "from $390"
+        },
+        {
+          "name": "Secondary liability defense",
+          "price": "from $670"
+        },
+        {
+          "name": "Creditor registry claim filing",
+          "price": "from $170"
+        }
+      ]
+    },
+    {
+      "slug": "documents",
+      "title": "Contracts & legal documents",
+      "intro": "Drafting, redlining, and review of commercial agreements, POAs, and formal filings.",
+      "items": [
+        {
+          "name": "Document legal risk review",
+          "price": "from $20"
+        },
+        {
+          "name": "Power of attorney (drafting or review)",
+          "price": "from $20"
+        },
+        {
+          "name": "Simple contract drafting",
+          "price": "from $45"
+        },
+        {
+          "name": "Non-disclosure agreement (NDA)",
+          "price": "from $45"
+        },
+        {
+          "name": "Redline memo / rider",
+          "price": "from $55"
+        },
+        {
+          "name": "Agency submission packet",
+          "price": "from $60"
+        },
+        {
+          "name": "Complex multi-party contract",
+          "price": "from $90"
+        },
+        {
+          "name": "Contract portfolio audit",
+          "price": "from $110"
+        },
+        {
+          "name": "Closing & signing support",
+          "price": "from $60"
+        },
+        {
+          "name": "Associate hourly rate",
+          "price": "$60/hr"
+        },
+        {
+          "name": "Partner / managing partner hourly rate",
+          "price": "$110/hr"
+        }
+      ]
+    }
+  ]
+}

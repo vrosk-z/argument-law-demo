@@ -1,0 +1,134 @@
+[
+  {
+    "id": 1,
+    "author": "Marina K.",
+    "city": "Moscow",
+    "date": "Nov 12, 2026",
+    "rating": 5,
+    "serviceSlug": "family",
+    "serviceLabel": "Divorce and asset division",
+    "lawyerSlug": "anna-vereshchagina",
+    "text": "I filed for divorce after 14 years of marriage worried about our mortgaged apartment and car titled to a relative. Anna mapped out each step, drafted the settlement agreement, and within two months we signed before a notary without direct conflict."
+  },
+  {
+    "id": 2,
+    "author": "Alexey R.",
+    "city": "Saint Petersburg",
+    "date": "Oct 28, 2026",
+    "rating": 5,
+    "serviceSlug": "business",
+    "serviceLabel": "Debt recovery",
+    "lawyerSlug": "mikhail-gordeev",
+    "text": "A counterparty withheld payment on a $20K delivery and stalled responses. Mikhail sent a formal demand calculating penalties, then filed suit when they ignored it. Two hearings later the principal was awarded in full at the exact fee quoted upfront."
+  },
+  {
+    "id": 3,
+    "author": "Svetlana D.",
+    "city": "Kazan",
+    "date": "Oct 5, 2026",
+    "rating": 5,
+    "serviceSlug": "labor",
+    "serviceLabel": "Wrongful termination",
+    "lawyerSlug": "olga-mironova",
+    "text": "I was pushed out after refusing to backdate an inventory report. Olga gathered copies of the records and locked in filing deadlines immediately. Twelve days later suit was filed; I was reinstated and awarded back pay."
+  },
+  {
+    "id": 4,
+    "author": "Denis V.",
+    "city": "Moscow",
+    "date": "Sep 19, 2026",
+    "rating": 5,
+    "serviceSlug": "criminal",
+    "serviceLabel": "Investigation defense",
+    "lawyerSlug": "dmitry-sokolov",
+    "text": "An inquiry into contractor agreements escalated to subpoenas and record seizures. Dmitry stepped in early, reviewed the file, and advised against statements before reading every document. Months later the inquiry closed without charges."
+  },
+  {
+    "id": 5,
+    "author": "Ekaterina L.",
+    "city": "Moscow",
+    "date": "Sep 2, 2026",
+    "rating": 5,
+    "serviceSlug": "housing",
+    "serviceLabel": "Developer dispute",
+    "lawyerSlug": "elena-kovaleva",
+    "text": "Our apartment was handed over seven months late and the developer offered a token credit. Elena calculated statutory penalties, sent a notice, and won the penalty plus damages in court. The developer paid directly without enforcement."
+  },
+  {
+    "id": 6,
+    "author": "Igor P.",
+    "city": "Yekaterinburg",
+    "date": "Aug 21, 2026",
+    "rating": 5,
+    "serviceSlug": "documents",
+    "serviceLabel": "Contract drafting",
+    "lawyerSlug": "irina-saveleva",
+    "text": "We needed a supply agreement supporting deferred payment terms. Irina built clear acceptance procedures and late-payment clauses. Even opposing counsel remarked how tightly drafted the document was."
+  },
+  {
+    "id": 7,
+    "author": "Natalia S.",
+    "city": "Moscow",
+    "date": "Aug 4, 2026",
+    "rating": 4,
+    "serviceSlug": "inheritance",
+    "serviceLabel": "Restoring estate deadline",
+    "lawyerSlug": "olga-mironova",
+    "text": "I missed the estate filing deadline while hospitalized and receiving late notice. Olga assembled hospital records and structured the petition. The court restored the deadline and transferred the apartment; only taking off a star for overall court pace."
+  },
+  {
+    "id": 8,
+    "author": "Artem Z.",
+    "city": "Novosibirsk",
+    "date": "Jul 17, 2026",
+    "rating": 5,
+    "serviceSlug": "bankruptcy",
+    "serviceLabel": "Personal bankruptcy",
+    "lawyerSlug": "artem-novikov",
+    "text": "After medical bills and loans piled up, Artem reviewed my eligibility for free and candidly explained why judicial bankruptcy fit better than administrative filing. Eight months later debts were discharged while keeping my primary residence."
+  },
+  {
+    "id": 9,
+    "author": "Olga T.",
+    "city": "Saint Petersburg",
+    "date": "Jun 30, 2026",
+    "rating": 5,
+    "serviceSlug": "civil",
+    "serviceLabel": "Consumer protection",
+    "lawyerSlug": "irina-saveleva",
+    "text": "A kitchen order arrived damaged and incomplete, and the vendor refused to accept our complaint. Irina drafted a demand citing statutory remedies and prepared a claim. Once the store saw the filing, they refunded everything with penalty fees."
+  },
+  {
+    "id": 10,
+    "author": "Vladimir N.",
+    "city": "Moscow",
+    "date": "Jun 11, 2026",
+    "rating": 5,
+    "serviceSlug": "business",
+    "serviceLabel": "Tax audit defense",
+    "lawyerSlug": "sergey-lebedev",
+    "text": "When a three-year document demand arrived from tax authorities, Sergey organized the response and defended disputed deductions. Almost the entire proposed assessment was dropped, leaving a minor clerical adjustment."
+  },
+  {
+    "id": 11,
+    "author": "Yulia B.",
+    "city": "Krasnodar",
+    "date": "May 27, 2026",
+    "rating": 5,
+    "serviceSlug": "family",
+    "serviceLabel": "Child support recovery",
+    "lawyerSlug": "anna-vereshchagina",
+    "text": "My ex-spouse paid support sporadically before switching to off-book work. Anna documented arrears and submitted enforcement motions remotely from another city. After travel and license restrictions took effect, most of the balance was paid."
+  },
+  {
+    "id": 12,
+    "author": "Pavel M.",
+    "city": "Moscow",
+    "date": "May 14, 2026",
+    "rating": 4,
+    "serviceSlug": "civil",
+    "serviceLabel": "Promissory note recovery",
+    "lawyerSlug": "mikhail-gordeev",
+    "text": "I lent money under a written note that went unpaid. Mikhail warned upfront that the debtor might lack liquid assets. Court judgment and interest came quickly, though enforcement takes patience; accounts and a vehicle are now frozen."
+  }
+]
