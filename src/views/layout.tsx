@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Child, FC } from 'hono/jsx';
 import { mainNavLinks, site } from '../data/site';
-import { getDict, getServices, type Lang, type Theme } from '../i18n';
+import { getDict, getServices, type Lang, type Theme, type ThemePref } from '../i18n';
 import type { PublicUser } from '../auth';
 import { Icon } from './icons';
 import { Logo } from './components';
@@ -16,13 +16,26 @@ function assetVersion(relPath: string): string {
 const CSS_VERSION = assetVersion('css/styles.css');
 const JS_VERSION = assetVersion('js/app.js');
 
+function buildPrefHref(path: string, extraQuery: string, lang: Lang, theme: ThemePref): string {
+  const params = new URLSearchParams(extraQuery);
+  params.set('lang', lang);
+  if (theme === 'dark' || theme === 'light') {
+    params.set('theme', theme);
+  } else {
+    params.delete('theme');
+  }
+  const qs = params.toString();
+  return qs ? `${path}?${qs}` : path;
+}
+
 interface LayoutProps {
   title: string;
   description?: string;
   path: string;
   user: PublicUser | null;
   lang?: Lang;
-  theme?: Theme;
+  theme?: ThemePref;
+  query?: string;
   children: Child;
 }
 
@@ -31,8 +44,9 @@ export const Layout: FC<LayoutProps> = ({
   description,
   path,
   user,
-  lang = 'ru',
-  theme = 'dark',
+  lang = 'en',
+  theme = 'auto',
+  query = '',
   children,
 }) => {
   const d = getDict(lang);
@@ -44,9 +58,10 @@ export const Layout: FC<LayoutProps> = ({
       : `${title} — ${d.brand.titleSuffix}`;
   const year = new Date().getFullYear();
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
-  const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
+  const effectiveTheme: Theme = theme === 'light' ? 'light' : 'dark';
+  const nextTheme: Theme = effectiveTheme === 'dark' ? 'light' : 'dark';
   const fontSubset = lang === 'en' ? 'latin' : 'cyrillic';
-  const themeColor = theme === 'dark' ? '#151311' : '#f6f3ec';
+  const themeColor = effectiveTheme === 'dark' ? '#151311' : '#f6f3ec';
 
   return (
     <html lang={lang} data-theme={theme}>
@@ -105,7 +120,7 @@ export const Layout: FC<LayoutProps> = ({
                 <div class="lang-switch">
                   <a
                     class={`lang-switch__item${lang === 'en' ? ' is-active' : ''}`}
-                    href={`${path}?lang=en&theme=${theme}`}
+                    href={buildPrefHref(path, query, 'en', theme)}
                     data-lang-switch="en"
                     aria-label={d.nav.langEnAria}
                     aria-current={lang === 'en' ? 'true' : undefined}
@@ -117,7 +132,7 @@ export const Layout: FC<LayoutProps> = ({
                   </span>
                   <a
                     class={`lang-switch__item${lang === 'ru' ? ' is-active' : ''}`}
-                    href={`${path}?lang=ru&theme=${theme}`}
+                    href={buildPrefHref(path, query, 'ru', theme)}
                     data-lang-switch="ru"
                     aria-label={d.nav.langRuAria}
                     aria-current={lang === 'ru' ? 'true' : undefined}
@@ -127,10 +142,10 @@ export const Layout: FC<LayoutProps> = ({
                 </div>
                 <a
                   class="theme-toggle"
-                  href={`${path}?lang=${lang}&theme=${nextTheme}`}
+                  href={buildPrefHref(path, query, lang, nextTheme)}
                   data-theme-toggle
-                  aria-label={theme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
-                  title={theme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
+                  aria-label={effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
+                  title={effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
                 >
                   <Icon name="sun" size={16} class="theme-toggle__sun" />
                   <Icon name="moon" size={16} class="theme-toggle__moon" />

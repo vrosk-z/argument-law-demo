@@ -3444,3 +3444,64 @@ a.contact-card:hover strong {
     scroll-behavior: auto !important;
   }
 }
+
+html[data-theme='auto'] .theme-toggle__moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-theme='auto'] {
+    color-scheme: light;
+
+    --canvas: #f6f3ec;
+    --surface: #efeae0;
+    --surface-elevated: #fcfbf8;
+    --surface-muted: #e7e1d4;
+    --surface-hover: #ddd6c7;
+    --surface-active: #d2cab9;
+
+    --ink: #1a1714;
+    --ink-secondary: #4d473e;
+    --ink-muted: #635c51;
+    --divider: rgba(26, 23, 20, 0.08);
+
+    --accent: #a84a2d;
+    --accent-hover: #8f3d24;
+    --accent-active: #78321c;
+    --accent-ink: #fcfbf8;
+    --accent-soft: rgba(168, 74, 45, 0.11);
+
+    --status-ok: #2b6847;
+    --status-ok-bg: rgba(43, 104, 71, 0.1);
+    --status-warn: #885717;
+    --status-err: #9b332c;
+    --status-err-bg: rgba(155, 51, 44, 0.1);
+
+    --topbar-bg: #ebe5d9;
+    --map-bg: #e7e1d4;
+    --map-road: #fcfbf8;
+    --map-road-muted: #d9d1c2;
+    --map-block: #cfc7b7;
+  }
+
+  html[data-theme='auto'] .theme-toggle__sun {
+    display: none;
+  }
+
+  html[data-theme='auto'] .theme-toggle__moon {
+    display: block;
+  }
+
+  html[data-theme='auto'] .field input:hover,
+  html[data-theme='auto'] .field textarea:hover {
+    background: #f3efe6;
+  }
+
+  html[data-theme='auto'] .checkbox__box {
+    background: var(--surface-muted);
+  }
+
+  html[data-theme='auto'] .package-card--featured {
+    background: var(--surface-muted);
+  }
+}

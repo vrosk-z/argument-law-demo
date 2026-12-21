@@ -4,14 +4,18 @@ Multipage SSR website for a fictional law practice. Built earlier with AI assist
 
 Live demo: [law.xook.duckdns.org](https://law.xook.duckdns.org) (RU/EN via `?lang=ru` or `?lang=en`, dark/light via `?theme=dark` or `?theme=light`).
 
-![Home page in dark theme](docs/media/home-dark.png)
-
 <table>
 <tr>
-<td width="50%" valign="top"><img src="docs/media/home-light.png" alt="Home page in light theme"><br><sub>Light theme</sub></td>
-<td width="50%" valign="top"><img src="docs/media/faq-dark.png" alt="FAQ page with project overview card"><br><sub>FAQ and project overview card</sub></td>
+<td width="50%" valign="top"><img src="docs/media/home-en-dark.png" alt="Home page in English (dark theme)"><br><sub>EN · Dark</sub></td>
+<td width="50%" valign="top"><img src="docs/media/home-en-light.png" alt="Home page in English (light theme)"><br><sub>EN · Light</sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="docs/media/home-ru-dark.png" alt="Home page in Russian (dark theme)"><br><sub>RU · Dark</sub></td>
+<td width="50%" valign="top"><img src="docs/media/home-ru-light.png" alt="Home page in Russian (light theme)"><br><sub>RU · Light</sub></td>
 </tr>
 </table>
+
+![FAQ page with project overview card (EN, dark theme)](docs/media/faq-dark.png)
 
 ## What is included
 

@@ -18,6 +18,7 @@ import {
   getService,
   type Lang,
   type Theme,
+  type ThemePref,
 } from './i18n';
 import { Layout } from './views/layout';
 import { HomePage } from './views/pages/home';
@@ -36,12 +37,13 @@ import { LoginPage, RegisterPage } from './views/pages/auth';
 import { AccountPage, type ConsultRequestRow } from './views/pages/account';
 import { NotFoundPage } from './views/pages/not-found';
 
-export type { Lang, Theme };
+export type { Lang, Theme, ThemePref };
 
 type AppVariables = {
   user: PublicUser | null;
   lang: Lang;
-  theme: Theme;
+  theme: ThemePref;
+  extraQuery: string;
 };
 
 type AppEnv = {
@@ -140,6 +142,46 @@ export interface AppOptions {
   dbPath?: string;
 }
 
+function parseAcceptLanguage(header: string | undefined): Lang {
+  if (!header) return 'en';
+  let bestLang: Lang = 'en';
+  let bestQ = -1;
+  let found = false;
+  for (const part of header.split(',')) {
+    const [rawTag, ...params] = part.trim().split(';');
+    const tag = (rawTag ?? '').trim().toLowerCase();
+    if (!tag) continue;
+    let q = 1;
+    for (const p of params) {
+      const m = /^q\s*=\s*([0-9.]+)$/i.exec(p.trim());
+      if (m) {
+        const parsed = Number(m[1]);
+        if (Number.isFinite(parsed)) q = parsed;
+      }
+    }
+    if (q <= 0) continue;
+    const candidate: Lang | null =
+      tag === 'ru' || tag.startsWith('ru-')
+        ? 'ru'
+        : tag === 'en' || tag.startsWith('en-')
+          ? 'en'
+          : null;
+    if (candidate && (!found || q > bestQ)) {
+      bestLang = candidate;
+      bestQ = q;
+      found = true;
+    }
+  }
+  return bestLang;
+}
+
+function buildExtraQuery(urlStr: string): string {
+  const url = new URL(urlStr);
+  url.searchParams.delete('lang');
+  url.searchParams.delete('theme');
+  return url.searchParams.toString();
+}
+
 export function createApp(options: AppOptions = {}) {
   const db = openDatabase(options.dbPath ?? resolveDatabasePath());
   const auth = createAuth(db);
@@ -223,7 +265,12 @@ export function createApp(options: AppOptions = {}) {
 
     const qLang = c.req.query('lang');
     const cLang = getCookie(c, 'lang');
-    const lang: Lang = qLang === 'en' || qLang === 'ru' ? qLang : cLang === 'en' ? 'en' : 'ru';
+    const lang: Lang =
+      qLang === 'en' || qLang === 'ru'
+        ? qLang
+        : cLang === 'en' || cLang === 'ru'
+          ? cLang
+          : parseAcceptLanguage(c.req.header('accept-language'));
     if (qLang === 'en' || qLang === 'ru') {
       setCookie(c, 'lang', qLang, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
     }
@@ -231,12 +278,20 @@ export function createApp(options: AppOptions = {}) {
 
     const qTheme = c.req.query('theme');
     const cTheme = getCookie(c, 'theme');
-    const theme: Theme =
-      qTheme === 'dark' || qTheme === 'light' ? qTheme : cTheme === 'light' ? 'light' : 'dark';
+    const chTheme = (c.req.header('sec-ch-prefers-color-scheme') ?? '').trim().toLowerCase();
+    const theme: ThemePref =
+      qTheme === 'dark' || qTheme === 'light'
+        ? qTheme
+        : cTheme === 'dark' || cTheme === 'light'
+          ? cTheme
+          : chTheme === 'light' || chTheme === 'dark'
+            ? chTheme
+            : 'auto';
     if (qTheme === 'dark' || qTheme === 'light') {
       setCookie(c, 'theme', qTheme, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
     }
     c.set('theme', theme);
+    c.set('extraQuery', buildExtraQuery(c.req.url));
 
     await next();
   });
@@ -285,14 +340,17 @@ export function createApp(options: AppOptions = {}) {
     description?: string,
     status: 200 | 400 | 404 | 429 = 200,
   ) => {
+    c.header('Accept-CH', 'Sec-CH-Prefers-Color-Scheme');
+    c.header('Vary', 'Cookie, Accept-Language, Sec-CH-Prefers-Color-Scheme');
     return c.html(
       <Layout
         title={title}
         path={path}
         user={c.get('user') ?? null}
         description={description}
-        lang={c.get('lang') ?? 'ru'}
-        theme={c.get('theme') ?? 'dark'}
+        lang={c.get('lang') ?? 'en'}
+        theme={c.get('theme') ?? 'auto'}
+        query={c.get('extraQuery') ?? ''}
       >
         {page}
       </Layout>,

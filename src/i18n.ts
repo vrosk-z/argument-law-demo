@@ -15,6 +15,7 @@ import enLegal from './locales/en/legal.json';
 
 export type Lang = 'ru' | 'en';
 export type Theme = 'light' | 'dark';
+export type ThemePref = Theme | 'auto';
 
 export type UiDict = typeof ruUi;
 

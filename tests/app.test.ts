@@ -75,8 +75,8 @@ describe('public pages (RU)', () => {
   ];
 
   for (const [path, marker] of pages) {
-    test(`GET ${path} renders in RU`, async () => {
-      const response = await app.request(path);
+    test(`GET ${path} renders in RU when requested`, async () => {
+      const response = await app.request(path, { headers: { cookie: 'lang=ru' } });
       expect(response.status).toBe(200);
       const html = await response.text();
       expect(html).toContain('lang="ru"');
@@ -85,14 +85,14 @@ describe('public pages (RU)', () => {
     });
   }
 
-  test('unknown page returns localized 404', async () => {
-    const response = await app.request('/does-not-exist');
+  test('unknown page returns localized 404 in RU when requested', async () => {
+    const response = await app.request('/does-not-exist', { headers: { cookie: 'lang=ru' } });
     expect(response.status).toBe(404);
     expect(await response.text()).toContain('Страница не найдена');
   });
 
   test('lawyer role does not duplicate status prefix', async () => {
-    const response = await app.request('/lawyers');
+    const response = await app.request('/lawyers', { headers: { cookie: 'lang=ru' } });
     const html = await response.text();
     expect(html.toLowerCase()).not.toContain('адвокат, адвокат');
   });
@@ -197,7 +197,35 @@ describe('security, static assets, and i18n bundles', () => {
     expect((await app.request('/i18n/de.json')).status).toBe(404);
 
     const homeDefault = await app.request('/');
-    expect(await homeDefault.text()).toContain('data-theme="dark"');
+    const defaultHtml = await homeDefault.text();
+    expect(defaultHtml).toContain('lang="en"');
+    expect(defaultHtml).toContain('data-theme="auto"');
+    expect(homeDefault.headers.get('accept-ch')).toContain('Sec-CH-Prefers-Color-Scheme');
+    expect(homeDefault.headers.get('vary')).toContain('Accept-Language');
+
+    const homeRuHeader = await app.request('/', {
+      headers: { 'accept-language': 'ru-RU,ru;q=0.9,en;q=0.8' },
+    });
+    expect(await homeRuHeader.text()).toContain('lang="ru"');
+
+    const homeDeHeader = await app.request('/', {
+      headers: { 'accept-language': 'de-DE,fr;q=0.8' },
+    });
+    expect(await homeDeHeader.text()).toContain('lang="en"');
+
+    const homeQPref = await app.request('/', {
+      headers: { 'accept-language': 'en-US;q=0.5,ru;q=0.9' },
+    });
+    expect(await homeQPref.text()).toContain('lang="ru"');
+
+    const homeChLight = await app.request('/', {
+      headers: { 'sec-ch-prefers-color-scheme': 'light' },
+    });
+    expect(await homeChLight.text()).toContain('data-theme="light"');
+
+    const contactsWithState = await app.request('/contacts?sent=1');
+    const contactsHtml = await contactsWithState.text();
+    expect(contactsHtml).toContain('/contacts?sent=1&amp;lang=ru');
 
     const favicon = readFileSync(join(import.meta.dir, '..', 'public/img/favicon.svg'), 'utf8');
     expect(favicon.toLowerCase()).not.toContain('#0b5a4c');
@@ -242,13 +270,17 @@ describe('authentication', () => {
     });
     expect(mismatch.status).toBe(400);
 
-    const noConsentRu = await postForm('/register', {
-      name: 'Анна',
-      email: 'no-consent@example.com',
-      phone: '',
-      password: 'password123',
-      password_confirm: 'password123',
-    });
+    const noConsentRu = await postForm(
+      '/register',
+      {
+        name: 'Анна',
+        email: 'no-consent@example.com',
+        phone: '',
+        password: 'password123',
+        password_confirm: 'password123',
+      },
+      { cookie: 'lang=ru' },
+    );
     expect(noConsentRu.status).toBe(400);
     expect(await noConsentRu.text()).toContain('Нужно согласие');
 
@@ -283,7 +315,7 @@ describe('authentication', () => {
     const cookie = sessionCookie(response);
     expect(cookie).toStartWith('session=');
 
-    const accountRu = await app.request('/account', { headers: { cookie } });
+    const accountRu = await app.request('/account', { headers: { cookie: `${cookie}; lang=ru` } });
     expect(accountRu.status).toBe(200);
     const htmlRu = await accountRu.text();
     expect(htmlRu).toContain('Здравствуйте, Анна');
@@ -305,20 +337,28 @@ describe('authentication', () => {
   });
 
   test('duplicate email is rejected case-insensitively', async () => {
-    const response = await postForm('/register', {
-      name: 'Другой Клиент',
-      email,
-      phone: '',
-      password: 'password123',
-      password_confirm: 'password123',
-      consent: 'on',
-    });
+    const response = await postForm(
+      '/register',
+      {
+        name: 'Другой Клиент',
+        email,
+        phone: '',
+        password: 'password123',
+        password_confirm: 'password123',
+        consent: 'on',
+      },
+      { cookie: 'lang=ru' },
+    );
     expect(response.status).toBe(400);
     expect(await response.text()).toContain('уже зарегистрирован');
   });
 
   test('login rejects wrong password and accepts valid credentials', async () => {
-    const wrong = await postForm('/login', { email, password: 'wrong-password' });
+    const wrong = await postForm(
+      '/login',
+      { email, password: 'wrong-password' },
+      { cookie: 'lang=ru' },
+    );
     expect(wrong.status).toBe(400);
     expect(await wrong.text()).toContain('Неверный e-mail или пароль');
 
