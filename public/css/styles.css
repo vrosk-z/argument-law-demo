@@ -557,8 +557,8 @@ main,
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 21px;
   color: var(--accent);
   transition: color 150ms ease;
 }
