@@ -400,15 +400,15 @@
           "price": "from $280"
         },
         {
-          "name": "Monthly retainer — Start plan",
+          "name": "Monthly retainer: Start plan",
           "price": "$220/mo"
         },
         {
-          "name": "Monthly retainer — Business plan",
+          "name": "Monthly retainer: Business plan",
           "price": "$555/mo"
         },
         {
-          "name": "Monthly retainer — Premium plan",
+          "name": "Monthly retainer: Premium plan",
           "price": "from $1,350/mo"
         }
       ]

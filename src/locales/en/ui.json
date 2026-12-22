@@ -5,11 +5,11 @@
     "descriptor": "law firm",
     "titleSuffix": "Argument Law Firm",
     "description": "Argument Law Firm: consultations, legal documents, litigation, and business support.",
-    "logoAria": "Argument — home",
+    "logoAria": "Argument: home",
     "address": "1 Demo Street, Example City",
     "addressShort": "1 Demo Street, Example City",
-    "topbarNotice": "Mon–Fri: 9:00–20:00",
-    "workingHours": "Mon–Fri: 9:00–20:00",
+    "topbarNotice": "Mon-Fri: 9:00-20:00",
+    "workingHours": "Mon-Fri: 9:00-20:00",
     "foundedNote": "since 2008"
   },
   "nav": {
@@ -151,7 +151,7 @@
     "heroSecondaryBtn": "Our team",
     "heroPoints": ["Consultations from $35", "Reply within 15 minutes", "Initial case assessment"],
     "consultTitle": "Describe your case",
-    "consultSub": "Describe your situation — a lawyer replies within 15 minutes during business hours.",
+    "consultSub": "Describe your situation and a lawyer will reply within 15 minutes during business hours.",
     "stats": [
       {
         "value": "18 years",
@@ -484,7 +484,7 @@
     "emailLabel": "Email",
     "emailNote": "Reply within one business day",
     "officeLabel": "Office",
-    "officeNote": "Mon–Fri: 9:00–20:00, by appointment",
+    "officeNote": "Mon-Fri: 9:00-20:00, by appointment",
     "hoursLabel": "Hours",
     "hoursValue": "24/7 for urgent matters",
     "hoursNote": "On-call attorney overnight",

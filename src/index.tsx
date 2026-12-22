@@ -434,7 +434,7 @@ export function createApp(options: AppOptions = {}) {
         lawyerServices={lawyerServices}
         lawyerReviews={lawyerReviews}
       />,
-      `${lawyer.name} — ${lawyer.role}. ${lawyer.specializations.join(', ')}.`,
+      `${lawyer.name}: ${lawyer.role}. ${lawyer.specializations.join(', ')}.`,
     );
   });
 

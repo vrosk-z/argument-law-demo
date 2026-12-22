@@ -28,7 +28,7 @@
     "faq": [
       {
         "q": "Can divorce proceed without a court hearing?",
-        "a": "When there are no minor children or property disputes, administrative filing is available. Otherwise a court petition is filed — we prepare documents and can appear on your behalf remotely where allowed."
+        "a": "When there are no minor children or property disputes, administrative filing is available. Otherwise a court petition is filed; we prepare documents and can appear on your behalf remotely where allowed."
       },
       {
         "q": "How is premarital or personal property treated?",
@@ -36,7 +36,7 @@
       },
       {
         "q": "How long does property division litigation take?",
-        "a": "Straightforward first-instance cases take roughly 2–4 months. Complex appraisals, bank subpoenas, or counterclaims can extend timelines to 6–9 months."
+        "a": "Straightforward first-instance cases take roughly 2-4 months. Complex appraisals, bank subpoenas, or counterclaims can extend timelines to 6-9 months."
       },
       {
         "q": "What can be done about unpaid child support?",
@@ -79,7 +79,7 @@
       },
       {
         "q": "Does defense pricing depend on charge severity?",
-        "a": "Yes — category, number of counts, record volume, and stage all affect scope. After initial review, the stage fee is fixed in writing."
+        "a": "Yes. Category, number of counts, record volume, and stage all affect scope. After initial review, the stage fee is fixed in writing."
       },
       {
         "q": "Can I hire an attorney for a single questioning session?",
@@ -173,11 +173,11 @@
       },
       {
         "q": "Can developer penalties be recovered out of court?",
-        "a": "Yes — a formal notice is required and some developers settle voluntarily. Otherwise court claims can include statutory penalties and legal costs."
+        "a": "Yes. A formal notice is required and some developers settle voluntarily. Otherwise court claims can include statutory penalties and legal costs."
       },
       {
         "q": "How long do HOA billing disputes take?",
-        "a": "Documented billing disputes generally resolve in 2–3 months unless building-wide technical expertise is required."
+        "a": "Documented billing disputes generally resolve in 2-3 months unless building-wide technical expertise is required."
       },
       {
         "q": "Can property appraisals be appealed independently?",
@@ -216,7 +216,7 @@
     "faq": [
       {
         "q": "What are the filing deadlines for termination disputes?",
-        "a": "Deadlines are tight — typically one month for reinstatement claims, three months for general labor violations, and one year for unpaid wages."
+        "a": "Deadlines are tight: typically one month for reinstatement claims, three months for general labor violations, and one year for unpaid wages."
       },
       {
         "q": "Should I sign a mutual separation agreement immediately?",
@@ -242,7 +242,7 @@
     "priceFrom": "from $50",
     "summary": "Contracts, B2B receivables, arbitration courts, tax audits, and retainer support.",
     "intro": [
-      "We support companies and founders across contract drafting, commercial disputes, arbitration, tax audit responses, and corporate governance — either per project or on monthly retainers."
+      "We support companies and founders across contract drafting, commercial disputes, arbitration, tax audit responses, and corporate governance, either per project or on monthly retainers."
     ],
     "includes": [
       "Contract drafting, redlining, and negotiation riders",
@@ -408,7 +408,7 @@
       },
       {
         "q": "How fast are contracts turned around?",
-        "a": "Simple agreements take 1–2 business days; complex multi-party deals take 3–5 business days. Expedited delivery is quoted upfront."
+        "a": "Simple agreements take 1-2 business days; complex multi-party deals take 3-5 business days. Expedited delivery is quoted upfront."
       },
       {
         "q": "Is document review free?",
