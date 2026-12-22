@@ -4,16 +4,7 @@ import { CtaBand, FaqList, PageHero } from '../components';
 
 const REPO_URL = 'https://github.com/vrosk-z/argument-law-demo';
 const PORTFOLIO_URL = 'https://vrosk-z.github.io/';
-const STACK_TAGS = [
-  'Bun',
-  'Hono',
-  'JSX SSR',
-  'SQLite',
-  'Zod',
-  'Argon2id',
-  'TypeScript',
-  'Podman',
-] as const;
+const STACK_TAGS = ['Bun', 'Hono', 'JSX SSR', 'SQLite', 'Zod', 'TypeScript', 'Podman'] as const;
 
 export const FaqPage: FC<{ lang: Lang }> = ({ lang }) => {
   const d = getDict(lang);
