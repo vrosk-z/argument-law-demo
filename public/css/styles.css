@@ -19,40 +19,80 @@
 }
 
 @font-face {
-  font-family: 'PT Serif';
+  font-family: 'Spectral';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/pt-serif-400-cyrillic.woff2') format('woff2');
+  src: url('/fonts/spectral-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'PT Serif';
+  font-family: 'Spectral';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fonts/pt-serif-400-latin.woff2') format('woff2');
+  src: url('/fonts/spectral-latin-400-normal.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'PT Serif';
+  font-family: 'Spectral';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
-  src: url('/fonts/pt-serif-700-cyrillic.woff2') format('woff2');
+  src: url('/fonts/spectral-cyrillic-500-normal.woff2') format('woff2');
   unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
 }
 
 @font-face {
-  font-family: 'PT Serif';
+  font-family: 'Spectral';
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
-  src: url('/fonts/pt-serif-700-latin.woff2') format('woff2');
+  src: url('/fonts/spectral-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-cyrillic-400-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-cyrillic-500-normal.woff2') format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -65,7 +105,7 @@
   --surface: #1e1b18;
   --surface-elevated: #26221e;
   --surface-muted: #2d2823;
-  --surface-hover: #36302a;
+  --surface-hover: #352f29;
   --surface-active: #3f3831;
 
   --ink: #f3eee6;
@@ -91,8 +131,13 @@
   --map-road-muted: #26221e;
   --map-block: #36302a;
 
-  --serif: 'PT Serif', Georgia, 'Times New Roman', serif;
-  --sans: 'Golos Text', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --brand-text: var(--accent);
+
+  --font-display: 'Spectral', Georgia, serif;
+  --font-sans: 'Golos Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --serif: var(--font-display);
+  --sans: var(--font-sans);
 
   --container: 1200px;
   --header-h: 72px;
@@ -232,7 +277,7 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.18;
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -537,7 +582,7 @@ main,
 .logo__name {
   font-family: var(--serif);
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -826,7 +871,7 @@ html[data-theme='light'] .theme-toggle__sun {
 .stat strong {
   font-family: var(--serif);
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
   font-variant-numeric: tabular-nums;
 }
@@ -1369,7 +1414,7 @@ html[data-theme='light'] .package-card--featured {
   margin-top: 12px;
   font-family: var(--serif);
   font-size: 2.1rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.15;
   letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
@@ -1612,7 +1657,7 @@ html[data-theme='light'] .package-card--featured {
 .cta-band__phone {
   font-family: var(--serif);
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -1798,7 +1843,7 @@ html[data-theme='light'] .package-card--featured {
   margin-top: 4px;
   font-family: var(--serif);
   font-size: 1.9rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -2015,7 +2060,7 @@ html[data-theme='light'] .package-card--featured {
   font-family: var(--serif);
   font-size: 2rem;
   line-height: 1.1;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2072,7 +2117,7 @@ html[data-theme='light'] .package-card--featured {
 .lawyer-profile__rating strong {
   font-family: var(--serif);
   font-size: 1.9rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -2203,7 +2248,7 @@ html[data-theme='light'] .package-card--featured {
 .about-fact strong {
   font-family: var(--serif);
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2233,7 +2278,7 @@ html[data-theme='light'] .package-card--featured {
 .timeline__year {
   font-family: var(--serif);
   font-size: 1.15rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
@@ -2296,7 +2341,7 @@ html[data-theme='light'] .package-card--featured {
   font-family: var(--serif);
   font-size: 2.8rem;
   line-height: 1;
-  font-weight: 700;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2718,7 +2763,7 @@ a.contact-card:hover strong {
 .account-stat strong {
   font-family: var(--serif);
   font-size: 1.8rem;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
@@ -2916,7 +2961,7 @@ a.contact-card:hover strong {
   display: block;
   font-family: var(--serif);
   font-size: clamp(4.5rem, 10vw, 7rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   color: var(--surface-muted);
 }

@@ -55,7 +55,7 @@ export const Layout: FC<LayoutProps> = ({
   const fullTitle =
     title === d.brand.titleSuffix || title === d.home.metaTitle
       ? title
-      : `${title} — ${d.brand.titleSuffix}`;
+      : `${title} | ${d.brand.titleSuffix}`;
   const year = new Date().getFullYear();
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   const effectiveTheme: Theme = theme === 'light' ? 'light' : 'dark';
@@ -81,7 +81,7 @@ export const Layout: FC<LayoutProps> = ({
         />
         <link
           rel="preload"
-          href={`/fonts/pt-serif-700-${fontSubset}.woff2`}
+          href={`/fonts/spectral-500-${fontSubset}-normal.woff2`}
           as="font"
           type="font/woff2"
           crossorigin="anonymous"
