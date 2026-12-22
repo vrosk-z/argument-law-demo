@@ -22,7 +22,7 @@ export const Logo: FC<{ lang?: Lang }> = ({ lang = 'ru' }) => {
   return (
     <a href="/" class="logo" aria-label={d.brand.logoAria}>
       <span class="logo__mark" aria-hidden="true">
-        <svg viewBox="0 0 5 5" width="25" height="25" shape-rendering="crispEdges">
+        <svg viewBox="0 0 5 5" width="16" height="16" shape-rendering="crispEdges">
           <rect x="2" y="0" width="1" height="1" fill="currentColor" />
           <rect x="1" y="1" width="1" height="1" fill="currentColor" />
           <rect x="3" y="1" width="1" height="1" fill="currentColor" />
