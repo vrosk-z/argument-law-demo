@@ -554,23 +554,17 @@ main,
 
 .logo__mark {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 25px;
+  height: 25px;
+  color: var(--accent);
+  transition: color 150ms ease;
 }
 
-.logo__mark rect {
-  fill: var(--accent);
-  transition: fill 150ms ease;
-}
-
-.logo__mark path {
-  stroke: var(--accent-ink);
-  transition: stroke 150ms ease;
-}
-
-.logo:hover .logo__mark rect {
-  fill: var(--accent-hover);
+.logo:hover .logo__mark {
+  color: var(--accent-hover);
 }
 
 .logo__text {
