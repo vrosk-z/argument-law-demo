@@ -141,9 +141,6 @@ export const Layout: FC<LayoutProps> = ({
                   >
                     EN
                   </a>
-                  <span class="lang-switch__sep" aria-hidden="true">
-                    /
-                  </span>
                   <a
                     class={`lang-switch__item${lang === 'ru' ? ' is-active' : ''}`}
                     href={buildPrefHref(path, query, 'ru', theme)}

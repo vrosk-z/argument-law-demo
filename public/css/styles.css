@@ -123,8 +123,8 @@ html[data-theme='auto'] {
   --status-ok-bg: rgba(107, 185, 144, 0.14);
   --status-warn: #dba75c;
   --status-low: #e8d06a;
-  --status-err: #e48179;
-  --status-err-bg: rgba(228, 129, 121, 0.14);
+  --status-err: #e88090;
+  --status-err-bg: rgba(232, 128, 144, 0.14);
   --code-bg: #1c1714;
   --code-text: #e8e0d5;
   --swatch-orange: #e48854;
@@ -232,8 +232,8 @@ html[data-theme='light'] {
   --status-ok-bg: rgba(43, 104, 71, 0.1);
   --status-warn: #885717;
   --status-low: #6b5600;
-  --status-err: #9b332c;
-  --status-err-bg: rgba(155, 51, 44, 0.1);
+  --status-err: #8f2135;
+  --status-err-bg: rgba(143, 33, 53, 0.1);
   --code-bg: #e8ded1;
   --code-text: #2a2520;
   --swatch-orange: #9d471b;
@@ -772,7 +772,7 @@ ol {
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   height: 32px;
 }
 
@@ -780,11 +780,15 @@ ol {
   display: inline-flex;
   align-items: center;
   height: 32px;
-  padding: 0 2px;
-  font-size: 13px;
+  padding: 4px 1px;
+  border-bottom: 1.5px solid transparent;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
   font-weight: 500;
   color: var(--ink-muted);
-  transition: color 140ms ease;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease;
 }
 
 .lang-switch__item:hover {
@@ -793,14 +797,7 @@ ol {
 
 .lang-switch__item.is-active {
   color: var(--ink);
-  font-weight: 600;
-}
-
-.lang-switch__sep {
-  font-size: 12px;
-  color: var(--ink-muted);
-  opacity: 0.55;
-  user-select: none;
+  border-bottom-color: var(--accent);
 }
 
 .color-switch {
@@ -1167,7 +1164,7 @@ ol {
 }
 
 .checkbox input[aria-invalid='true'] + .checkbox__box {
-  background: var(--status-err);
+  background: var(--status-err-bg);
 }
 
 .checkbox input[aria-invalid='true']:checked + .checkbox__box {
@@ -3640,12 +3637,7 @@ a.contact-card:hover strong {
   }
 
   .lang-switch {
-    gap: 4px;
-  }
-
-  .lang-switch__item {
-    padding: 0 1px;
-    font-size: 12.5px;
+    gap: 6px;
   }
 
   .logo {
@@ -3697,10 +3689,6 @@ a.contact-card:hover strong {
     gap: 5px;
   }
 
-  .lang-switch__sep {
-    display: none;
-  }
-
   .logo {
     gap: 7px;
   }
@@ -3749,8 +3737,8 @@ a.contact-card:hover strong {
     --status-ok-bg: rgba(43, 104, 71, 0.1);
     --status-warn: #885717;
     --status-low: #6b5600;
-    --status-err: #9b332c;
-    --status-err-bg: rgba(155, 51, 44, 0.1);
+    --status-err: #8f2135;
+    --status-err-bg: rgba(143, 33, 53, 0.1);
     --code-bg: #e8ded1;
     --code-text: #2a2520;
     --swatch-orange: #9d471b;

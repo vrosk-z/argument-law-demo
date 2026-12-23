@@ -367,7 +367,9 @@
     });
 
     document.querySelectorAll('form[data-validate]').forEach((form) => {
+      let attempted = false;
       const revalidate = (event) => {
+        if (!attempted) return;
         const target = event.target;
         if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
           setFieldError(target, validateField(form, target));
@@ -377,6 +379,7 @@
       form.addEventListener('change', revalidate);
 
       form.addEventListener('submit', (event) => {
+        attempted = true;
         const { valid, firstInvalid } = validateForm(form);
         if (!valid) {
           event.preventDefault();

@@ -605,6 +605,7 @@ describe('color themes, header controls, and portfolio links', () => {
     const enResponse = await app.request('/');
     const enHtml = await enResponse.text();
     expect(enHtml).toContain('class="lang-switch" aria-label="Language"');
+    expect(enHtml).not.toContain('lang-switch__sep');
     expect(enHtml).toContain('aria-label="Color theme"');
     expect(enHtml).toContain(
       'class="color-swatch" data-color="orange" aria-pressed="false" aria-label="Color theme: Orange" title="Orange"',

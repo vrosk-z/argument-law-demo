@@ -276,16 +276,18 @@ describe('palette contrast (3 themes x dark/light)', () => {
 });
 
 describe('theme control stylesheet rules', () => {
-  test('language switch has no underline or loading dim', () => {
+  test('language switch matches portfolio underline style without loading dim', () => {
     expect(css).not.toContain('is-lang-loading');
     expect(css).not.toContain('theme-toggle__');
-    for (const match of css.matchAll(/\.lang-switch__item[^{}]*\{([^{}]*)\}/g)) {
-      const body = match[1] ?? '';
-      expect(body).not.toContain('border-bottom');
-      expect(body).not.toContain('border-color');
-    }
+    expect(css).not.toContain('lang-switch__sep');
+    expect(extractBlock(css, /^\.lang-switch__item\s*\{/m)).toContain(
+      'border-bottom: 1.5px solid transparent',
+    );
+    expect(extractBlock(css, /^\.lang-switch__item\s*\{/m)).toContain(
+      'font-family: var(--font-mono)',
+    );
     expect(extractBlock(css, /^\.lang-switch__item\.is-active\s*\{/m)).toContain(
-      'color: var(--ink)',
+      'border-bottom-color: var(--accent)',
     );
   });
 
@@ -322,7 +324,7 @@ describe('theme control stylesheet rules', () => {
     expect(body).not.toContain('opacity');
   });
 
-  test('checkboxes use solid state fills without a checkmark glyph', () => {
+  test('checkboxes use tonal/accent fills without a checkmark glyph', () => {
     expect(css).not.toContain('checkbox__box::after');
     expect(css).not.toContain('rotate(40deg)');
     expect(extractBlock(css, /^\.checkbox input:checked \+ \.checkbox__box\s*\{/m)).toContain(
@@ -330,7 +332,7 @@ describe('theme control stylesheet rules', () => {
     );
     expect(
       extractBlock(css, /^\.checkbox input\[aria-invalid='true'\] \+ \.checkbox__box\s*\{/m),
-    ).toContain('background: var(--status-err)');
+    ).toContain('background: var(--status-err-bg)');
     expect(extractBlock(css, /^\.checkbox input:focus-visible \+ \.checkbox__box\s*\{/m)).toContain(
       'outline: 2px solid var(--accent)',
     );
