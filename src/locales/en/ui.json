@@ -41,7 +41,12 @@
     "switchToLight": "Switch to light theme",
     "switchToDark": "Switch to dark theme",
     "langRuAria": "Russian language",
-    "langEnAria": "English language"
+    "langEnAria": "English language",
+    "languageAria": "Language",
+    "colorTheme": "Color theme",
+    "colorOrange": "Orange",
+    "colorBlue": "Blue",
+    "colorGreen": "Green"
   },
   "footer": {
     "about": "Consultations, legal documents, litigation, and business support.",

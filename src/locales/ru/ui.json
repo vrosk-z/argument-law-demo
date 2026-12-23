@@ -41,7 +41,12 @@
     "switchToLight": "Светлая тема",
     "switchToDark": "Тёмная тема",
     "langRuAria": "Русский язык",
-    "langEnAria": "Английский язык"
+    "langEnAria": "Английский язык",
+    "languageAria": "Язык",
+    "colorTheme": "Цветовая тема",
+    "colorOrange": "Оранжевый",
+    "colorBlue": "Синий",
+    "colorGreen": "Зелёный"
   },
   "footer": {
     "about": "Консультации, подготовка документов, суды и сопровождение бизнеса.",

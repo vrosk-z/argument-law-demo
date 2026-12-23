@@ -1,6 +1,10 @@
 (() => {
   'use strict';
 
+  const COLOR_THEMES = ['orange', 'blue', 'green'];
+  const DEFAULT_COLOR_THEME = 'blue';
+  const PORTFOLIO_BASE_URL = 'https://vrosk-z.github.io/';
+
   const getI18n = () => {
     if (!window.__I18N__) {
       throw new Error('Missing client i18n bundle (window.__I18N__)');
@@ -10,6 +14,7 @@
 
   let menuOpen = false;
   let langSwitchInFlight = false;
+  const localeCache = new Map();
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phonePattern = /^[+\d][\d\s()-]{9,19}$/;
@@ -19,8 +24,26 @@
   }
 
   function getPrefCookie(name) {
-    const match = document.cookie.match(new RegExp(`(?:^|;\s*)${name}=([^;]+)`));
+    const match = document.cookie.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`));
     return match ? decodeURIComponent(match[1]) : null;
+  }
+
+  function isColorTheme(value) {
+    return COLOR_THEMES.includes(value);
+  }
+
+  function parseHashColor(hash) {
+    const value = hash.replace(/^#/, '').trim().toLowerCase();
+    return isColorTheme(value) ? value : null;
+  }
+
+  function getColorTheme() {
+    const attr = document.documentElement.getAttribute('data-color');
+    return isColorTheme(attr) ? attr : DEFAULT_COLOR_THEME;
+  }
+
+  function getCurrentLang() {
+    return document.documentElement.lang === 'en' ? 'en' : 'ru';
   }
 
   function getThemePref() {
@@ -38,6 +61,14 @@
     }
   }
 
+  function stripHash() {
+    window.history.replaceState(
+      window.history.state,
+      '',
+      window.location.pathname + window.location.search,
+    );
+  }
+
   function buildPrefHref(lang, themePref) {
     const url = new URL(window.location.href);
     url.searchParams.set('lang', lang);
@@ -49,12 +80,29 @@
     return url.pathname + url.search + url.hash;
   }
 
-  function updateThemeColorMeta(theme) {
+  function syncThemeColorMeta() {
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#151311' : '#f6f3ec');
+    if (!meta) throw new Error('Missing theme-color meta');
+    const canvas = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+    if (!canvas) throw new Error('Missing --canvas color token');
+    meta.setAttribute('content', canvas);
   }
 
-  function updatePrefLinks(lang, themePref) {
+  function updateColorControls(color) {
+    document.querySelectorAll('.color-swatch[data-color]').forEach((button) => {
+      const active = button.getAttribute('data-color') === color;
+      button.setAttribute('aria-pressed', String(active));
+    });
+  }
+
+  function updatePortfolioLinks(color) {
+    const href = `${PORTFOLIO_BASE_URL}#${color}`;
+    document.querySelectorAll('[data-portfolio-link]').forEach((link) => {
+      link.setAttribute('href', href);
+    });
+  }
+
+  function updatePrefLinks(themePref) {
     const resolved =
       themePref === 'light' || themePref === 'dark' ? themePref : effectiveTheme();
     document.querySelectorAll('[data-lang-switch]').forEach((link) => {
@@ -65,9 +113,7 @@
     });
     const themeToggle = document.querySelector('[data-theme-toggle]');
     if (themeToggle) {
-      const nextTheme = resolved === 'dark' ? 'light' : 'dark';
       const label = resolved === 'dark' ? getI18n().switchToLight : getI18n().switchToDark;
-      themeToggle.setAttribute('href', buildPrefHref(lang, nextTheme));
       themeToggle.setAttribute('aria-label', label);
       themeToggle.setAttribute('title', label);
     }
@@ -76,10 +122,22 @@
   function applyTheme(theme, persist = true) {
     document.documentElement.setAttribute('data-theme', theme);
     if (persist) setPrefCookie('theme', theme);
-    const resolved = theme === 'light' || theme === 'dark' ? theme : effectiveTheme();
-    updateThemeColorMeta(resolved);
-    const lang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-    updatePrefLinks(lang, theme);
+    syncThemeColorMeta();
+    updatePrefLinks(theme);
+  }
+
+  function applyColor(color, persist = true) {
+    document.documentElement.setAttribute('data-color', color);
+    if (persist) setPrefCookie('color', color);
+    updateColorControls(color);
+    updatePortfolioLinks(color);
+    syncThemeColorMeta();
+  }
+
+  const initialHashColor = parseHashColor(window.location.hash);
+  if (initialHashColor) {
+    stripHash();
+    applyColor(initialHashColor, true);
   }
 
   function positionMenu() {
@@ -270,13 +328,29 @@
       });
     }
 
+    document.querySelectorAll('.color-swatch[data-color]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const nextColor = button.getAttribute('data-color');
+        if (!isColorTheme(nextColor)) return;
+        applyColor(nextColor, true);
+      });
+    });
+
     document.querySelectorAll('[data-lang-switch]').forEach((link) => {
+      const prefetch = () => {
+        const targetLang = link.getAttribute('data-lang-switch');
+        if (targetLang !== 'ru' && targetLang !== 'en') return;
+        if (targetLang === getCurrentLang()) return;
+        prefetchLanguage(targetLang);
+      };
+      link.addEventListener('pointerenter', prefetch);
+      link.addEventListener('focus', prefetch);
+      link.addEventListener('pointerdown', prefetch);
       link.addEventListener('click', (event) => {
         const targetLang = link.getAttribute('data-lang-switch');
         if (targetLang !== 'ru' && targetLang !== 'en') return;
         event.preventDefault();
-        const currentLang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-        if (targetLang === currentLang) return;
+        if (targetLang === getCurrentLang()) return;
         switchLanguage(targetLang, link.getAttribute('href') || '');
       });
     });
@@ -372,6 +446,9 @@
     const focusedLang =
       activeEl instanceof Element ? activeEl.getAttribute('data-lang-switch') : null;
     const focusedTheme = activeEl instanceof Element && activeEl.hasAttribute('data-theme-toggle');
+    const focusedColorEl =
+      activeEl instanceof Element ? activeEl.closest('.color-swatch[data-color]') : null;
+    const focusedColor = focusedColorEl ? focusedColorEl.getAttribute('data-color') : null;
 
     return {
       scrollX: window.scrollX,
@@ -382,6 +459,7 @@
       forms,
       focusedLang,
       focusedTheme,
+      focusedColor,
     };
   }
 
@@ -432,6 +510,11 @@
     if (snapshot.focusedTheme) {
       const nextToggle = document.querySelector('[data-theme-toggle]');
       if (nextToggle instanceof HTMLElement) nextToggle.focus({ preventScroll: true });
+    } else if (snapshot.focusedColor) {
+      const nextSwatch = document.querySelector(
+        `.color-swatch[data-color="${snapshot.focusedColor}"]`,
+      );
+      if (nextSwatch instanceof HTMLElement) nextSwatch.focus({ preventScroll: true });
     } else if (snapshot.focusedLang) {
       const nextFocus = document.querySelector(`[data-lang-switch="${snapshot.focusedLang}"]`);
       if (nextFocus instanceof HTMLElement) nextFocus.focus({ preventScroll: true });
@@ -440,30 +523,61 @@
     window.scrollTo({ left: snapshot.scrollX, top: snapshot.scrollY, behavior: 'instant' });
   }
 
+  function buildLocaleFetchUrl(nextLang) {
+    const themePref = getThemePref();
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', nextLang);
+    if (themePref === 'light' || themePref === 'dark') {
+      url.searchParams.set('theme', themePref);
+    } else {
+      url.searchParams.delete('theme');
+    }
+    url.hash = '';
+    return url;
+  }
+
+  function localeCacheKey(nextLang, url) {
+    return `${nextLang} ${url.pathname}${url.search}`;
+  }
+
+  async function fetchLocaleData(nextLang, url, prefetch) {
+    const headers = prefetch ? { 'X-Prefetch': '1' } : { 'X-Requested-With': 'fetch' };
+    const [pageResponse, dictResponse] = await Promise.all([
+      fetch(url.toString(), { headers }),
+      fetch(`/i18n/${nextLang}.json`),
+    ]);
+    if ((!pageResponse.ok && pageResponse.status !== 404) || !dictResponse.ok) {
+      throw new Error(`Language switch failed (${pageResponse.status}/${dictResponse.status})`);
+    }
+    const [html, nextI18n] = await Promise.all([pageResponse.text(), dictResponse.json()]);
+    return { html, nextI18n };
+  }
+
+  function loadLocaleData(nextLang, url, prefetch) {
+    const key = localeCacheKey(nextLang, url);
+    const cached = localeCache.get(key);
+    if (cached) return cached;
+    const request = fetchLocaleData(nextLang, url, prefetch);
+    localeCache.set(key, request);
+    request.catch(() => {
+      if (localeCache.get(key) === request) localeCache.delete(key);
+    });
+    return request;
+  }
+
+  function prefetchLanguage(nextLang) {
+    const url = buildLocaleFetchUrl(nextLang);
+    // Prefetch is an optimization; a failure is ignored and the click retries the request.
+    loadLocaleData(nextLang, url, true).catch(() => {});
+  }
+
   async function switchLanguage(nextLang, fallbackHref) {
     if (langSwitchInFlight) return;
     langSwitchInFlight = true;
-    const themePref = getThemePref();
     const snapshot = snapshotState();
-    const fetchUrl = new URL(window.location.href);
-    fetchUrl.searchParams.set('lang', nextLang);
-    if (themePref === 'light' || themePref === 'dark') {
-      fetchUrl.searchParams.set('theme', themePref);
-    } else {
-      fetchUrl.searchParams.delete('theme');
-    }
-    fetchUrl.hash = '';
-
-    document.documentElement.classList.add('is-lang-loading');
+    const fetchUrl = buildLocaleFetchUrl(nextLang);
     try {
-      const [pageResponse, dictResponse] = await Promise.all([
-        fetch(fetchUrl.toString(), { headers: { 'X-Requested-With': 'fetch' } }),
-        fetch(`/i18n/${nextLang}.json`),
-      ]);
-      if ((!pageResponse.ok && pageResponse.status !== 404) || !dictResponse.ok) {
-        throw new Error(`Language switch failed (${pageResponse.status}/${dictResponse.status})`);
-      }
-      const [html, nextI18n] = await Promise.all([pageResponse.text(), dictResponse.json()]);
+      const { html, nextI18n } = await loadLocaleData(nextLang, fetchUrl, false);
       const doc = new DOMParser().parseFromString(html, 'text/html');
 
       setPrefCookie('lang', nextLang);
@@ -489,19 +603,30 @@
       const cleanUrl = new URL(window.location.href);
       cleanUrl.searchParams.delete('lang');
       cleanUrl.searchParams.delete('theme');
-      window.history.replaceState(null, '', cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+      window.history.replaceState(
+        window.history.state,
+        '',
+        cleanUrl.pathname + cleanUrl.search + cleanUrl.hash,
+      );
 
-      updatePrefLinks(nextLang, themePref);
+      updatePrefLinks(getThemePref());
+      applyColor(getColorTheme(), false);
       bindDynamicDom();
       restoreState(snapshot);
     } catch {
       setPrefCookie('lang', nextLang);
       if (fallbackHref) window.location.href = fallbackHref;
     } finally {
-      document.documentElement.classList.remove('is-lang-loading');
       langSwitchInFlight = false;
     }
   }
+
+  window.addEventListener('hashchange', () => {
+    const hashColor = parseHashColor(window.location.hash);
+    if (!hashColor) return;
+    stripHash();
+    applyColor(hashColor, true);
+  });
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuOpen) {
@@ -512,7 +637,7 @@
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 980 && menuOpen) {
+    if (window.innerWidth > 1020 && menuOpen) {
       setMenu(false);
       return;
     }
@@ -536,21 +661,16 @@
   });
 
   bindDynamicDom();
+  applyColor(getColorTheme(), false);
+  updatePrefLinks(getThemePref());
 
-  const initialLang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-  const initialThemePref = getThemePref();
-  if (initialThemePref === 'auto') {
-    updateThemeColorMeta(effectiveTheme());
-    updatePrefLinks(initialLang, 'auto');
-  }
   try {
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
       const saved = getPrefCookie('theme');
       if (saved === 'light' || saved === 'dark') return;
       document.documentElement.setAttribute('data-theme', 'auto');
-      updateThemeColorMeta(effectiveTheme());
-      const curLang = document.documentElement.lang === 'en' ? 'en' : 'ru';
-      updatePrefLinks(curLang, 'auto');
+      syncThemeColorMeta();
+      updatePrefLinks('auto');
     });
   } catch {
     // Ignore matchMedia errors.

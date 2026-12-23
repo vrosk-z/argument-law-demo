@@ -1,6 +1,6 @@
 import type { FC } from 'hono/jsx';
 
-export type IconName = 'menu' | 'close' | 'eye' | 'eyeOff' | 'sun' | 'moon';
+export type IconName = 'menu' | 'close' | 'eye' | 'eyeOff';
 
 interface IconProps {
   name: IconName;
@@ -23,19 +23,6 @@ export const Icon: FC<IconProps> = ({ name, size = 24, class: className }) => {
   };
 
   switch (name) {
-    case 'sun':
-      return (
-        <svg {...common}>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
-        </svg>
-      );
-    case 'moon':
-      return (
-        <svg {...common}>
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-        </svg>
-      );
     case 'menu':
       return (
         <svg {...common}>

@@ -180,12 +180,31 @@ describe('security, static assets, and i18n bundles', () => {
     const css = await app.request('/css/styles.css');
     expect(css.status).toBe(200);
     const cssText = await css.text();
-    expect(cssText).toContain('--accent: #e08462');
-    expect(cssText).toContain('--accent: #a84a2d');
-    expect(cssText).toContain('--canvas: #151311');
-    expect(cssText).toContain('--canvas: #f6f3ec');
+    expect(cssText).toContain('--accent: #72a6d8');
+    expect(cssText).toContain('--accent: #1f4f78');
+    expect(cssText).toContain('--canvas: #0e1114');
+    expect(cssText).toContain('--canvas: #f2f3f5');
+    expect(cssText).toContain('--accent: #e48854');
+    expect(cssText).toContain('--accent: #9d471b');
+    expect(cssText).toContain('--accent: #4cbb83');
+    expect(cssText).toContain('--accent: #215f42');
     expect(cssText).not.toContain('border: 1px');
-    for (const staleHex of ['#133a31', '#10201c', '#102e27', '#0b5a4c', '#143b32']) {
+    expect(cssText).not.toContain('is-lang-loading');
+    expect(cssText).not.toContain('theme-toggle__');
+    expect(cssText).not.toContain('checkbox__box::after');
+    for (const staleHex of [
+      '#133a31',
+      '#10201c',
+      '#102e27',
+      '#0b5a4c',
+      '#143b32',
+      '#151311',
+      '#f6f3ec',
+      '#e08462',
+      '#a84a2d',
+      '#ebe5d9',
+      '#110f0d',
+    ]) {
       expect(cssText.toLowerCase()).not.toContain(staleHex);
     }
 
@@ -200,6 +219,10 @@ describe('security, static assets, and i18n bundles', () => {
     const defaultHtml = await homeDefault.text();
     expect(defaultHtml).toContain('lang="en"');
     expect(defaultHtml).toContain('data-theme="auto"');
+    expect(defaultHtml).toContain('data-color="blue"');
+    expect(defaultHtml).toContain('/fonts/spectral-latin-500-normal.woff2');
+    expect(defaultHtml).not.toContain('/fonts/spectral-500-latin-normal.woff2');
+    expect((await app.request('/fonts/spectral-latin-500-normal.woff2')).status).toBe(200);
     expect(homeDefault.headers.get('accept-ch')).toContain('Sec-CH-Prefers-Color-Scheme');
     expect(homeDefault.headers.get('vary')).toContain('Accept-Language');
 
@@ -228,10 +251,31 @@ describe('security, static assets, and i18n bundles', () => {
     expect(contactsHtml).toContain('/contacts?sent=1&amp;lang=ru');
 
     const favicon = readFileSync(join(import.meta.dir, '..', 'public/img/favicon.svg'), 'utf8');
+    expect(favicon).toContain('#0E1114');
+    expect(favicon).toContain('#72A6D8');
+    expect(favicon.toLowerCase()).not.toContain('#e08462');
     expect(favicon.toLowerCase()).not.toContain('#0b5a4c');
 
     const js = await app.request('/js/app.js');
     expect(js.status).toBe(200);
+    const jsText = await js.text();
+    expect(jsText).not.toContain('is-lang-loading');
+    expect(jsText).toContain('history.replaceState');
+    expect(jsText).toContain('X-Prefetch');
+    expect(jsText).toContain('data-portfolio-link');
+    for (const stateField of [
+      'scrollX',
+      'scrollY',
+      'menuOpen',
+      'activePriceTab',
+      'faqStates',
+      'forms',
+      'focusedLang',
+      'focusedTheme',
+      'focusedColor',
+    ]) {
+      expect(jsText).toContain(stateField);
+    }
 
     const ruBundle = await app.request('/js/i18n/ru.js');
     expect(ruBundle.status).toBe(200);
@@ -516,5 +560,131 @@ describe('i18n JSON parity and content integrity', () => {
       expect(serviceSlugs.has(review.serviceSlug)).toBe(true);
       if (review.lawyerSlug) expect(lawyerSlugs.has(review.lawyerSlug)).toBe(true);
     }
+  });
+});
+
+describe('color themes, header controls, and portfolio links', () => {
+  test('SSR sets data-color and palette-aware theme-color', async () => {
+    const defaultResponse = await app.request('/');
+    const defaultHtml = await defaultResponse.text();
+    expect(defaultHtml).toContain('<html lang="en" data-theme="auto" data-color="blue">');
+    expect(defaultHtml).toContain('<meta name="theme-color" content="#0e1114"/>');
+
+    const greenDark = await app.request('/', { headers: { cookie: 'color=green' } });
+    const greenDarkHtml = await greenDark.text();
+    expect(greenDarkHtml).toContain('data-color="green"');
+    expect(greenDarkHtml).toContain('<meta name="theme-color" content="#0e1410"/>');
+
+    const orangeLight = await app.request('/', {
+      headers: { cookie: 'color=orange; theme=light' },
+    });
+    const orangeLightHtml = await orangeLight.text();
+    expect(orangeLightHtml).toContain('data-theme="light"');
+    expect(orangeLightHtml).toContain('data-color="orange"');
+    expect(orangeLightHtml).toContain('<meta name="theme-color" content="#f7f3ec"/>');
+
+    const blueLight = await app.request('/', {
+      headers: { cookie: 'color=blue; theme=light' },
+    });
+    expect(await blueLight.text()).toContain('<meta name="theme-color" content="#f2f3f5"/>');
+
+    const greenLight = await app.request('/', {
+      headers: { cookie: 'color=green; theme=light' },
+    });
+    expect(await greenLight.text()).toContain('<meta name="theme-color" content="#f2f5f1"/>');
+
+    const invalid = await app.request('/', {
+      headers: { cookie: 'color=purple; theme=light' },
+    });
+    const invalidHtml = await invalid.text();
+    expect(invalidHtml).toContain('data-color="blue"');
+    expect(invalidHtml).toContain('<meta name="theme-color" content="#f2f3f5"/>');
+  });
+
+  test('header renders language toggle, color swatches, and polarity dot', async () => {
+    const enResponse = await app.request('/');
+    const enHtml = await enResponse.text();
+    expect(enHtml).toContain('class="lang-switch" aria-label="Language"');
+    expect(enHtml).toContain('aria-label="Color theme"');
+    expect(enHtml).toContain(
+      'class="color-swatch" data-color="orange" aria-pressed="false" aria-label="Color theme: Orange" title="Orange"',
+    );
+    expect(enHtml).toContain(
+      'class="color-swatch" data-color="blue" aria-pressed="true" aria-label="Color theme: Blue" title="Blue"',
+    );
+    expect(enHtml).toContain(
+      'class="color-swatch" data-color="green" aria-pressed="false" aria-label="Color theme: Green" title="Green"',
+    );
+    expect(enHtml).toContain(
+      'class="color-swatch theme-toggle" data-theme-toggle="true" aria-label="Switch to light theme" title="Switch to light theme"',
+    );
+    expect(enHtml).toContain('<span class="color-dot theme-dot" aria-hidden="true"></span>');
+    expect(enHtml).not.toContain('theme-toggle__sun');
+    expect(enHtml).not.toContain('theme-toggle__moon');
+    const langIndex = enHtml.indexOf('class="lang-switch"');
+    const colorsIndex = enHtml.indexOf('class="color-switch"');
+    const polarityIndex = enHtml.indexOf('data-theme-toggle');
+    expect(langIndex).toBeGreaterThan(-1);
+    expect(colorsIndex).toBeGreaterThan(langIndex);
+    expect(polarityIndex).toBeGreaterThan(colorsIndex);
+
+    const ruResponse = await app.request('/', { headers: { cookie: 'lang=ru; color=green' } });
+    const ruHtml = await ruResponse.text();
+    expect(ruHtml).toContain('class="lang-switch" aria-label="Язык"');
+    expect(ruHtml).toContain('aria-label="Цветовая тема"');
+    expect(ruHtml).toContain('data-color="green" aria-pressed="true"');
+    expect(ruHtml).toContain('aria-label="Цветовая тема: Зелёный" title="Зелёный"');
+    expect(ruHtml).toContain('aria-label="Светлая тема" title="Светлая тема"');
+    expect(ruHtml).toContain('class="lang-switch__item is-active" href="/?lang=ru"');
+    expect(ruHtml).toContain('aria-current="true"');
+
+    const lightResponse = await app.request('/', { headers: { cookie: 'theme=light' } });
+    const lightHtml = await lightResponse.text();
+    expect(lightHtml).toContain(
+      'class="color-swatch theme-toggle" data-theme-toggle="true" aria-label="Switch to dark theme" title="Switch to dark theme"',
+    );
+  });
+
+  test('portfolio links carry the active color hash and repo links stay unchanged', async () => {
+    const home = await app.request('/', { headers: { cookie: 'color=green' } });
+    const homeHtml = await home.text();
+    expect(homeHtml).toContain(
+      'href="https://vrosk-z.github.io/#green" data-portfolio-link="true" target="_blank" rel="noopener noreferrer"',
+    );
+    expect(homeHtml).toContain(
+      'href="https://github.com/vrosk-z/argument-law-demo" target="_blank" rel="noopener noreferrer"',
+    );
+
+    const faq = await app.request('/faq', { headers: { cookie: 'color=orange' } });
+    const faqHtml = await faq.text();
+    expect(faqHtml).toContain(
+      'href="https://vrosk-z.github.io/#orange" data-portfolio-link="true" target="_blank" rel="noopener noreferrer"',
+    );
+  });
+
+  test('prefetch requests render the target locale without persisting preference cookies', async () => {
+    const prefetch = await app.request('/?lang=ru&theme=light', {
+      headers: { 'x-prefetch': '1' },
+    });
+    expect(prefetch.status).toBe(200);
+    const prefetchHtml = await prefetch.text();
+    expect(prefetchHtml).toContain('lang="ru"');
+    expect(prefetchHtml).toContain('data-theme="light"');
+    expect(prefetch.headers.get('set-cookie')).toBeNull();
+
+    const real = await app.request('/?lang=ru&theme=light');
+    expect(real.status).toBe(200);
+    const setCookie = real.headers.get('set-cookie') ?? '';
+    expect(setCookie).toContain('lang=ru');
+    expect(setCookie).toContain('theme=light');
+  });
+
+  test('language fallback links preserve query params and forced polarity', async () => {
+    const response = await app.request('/contacts?sent=1&theme=light', {
+      headers: { cookie: 'lang=en' },
+    });
+    const html = await response.text();
+    expect(html).toContain('href="/contacts?sent=1&amp;lang=ru&amp;theme=light"');
+    expect(html).toContain('href="/contacts?sent=1&amp;lang=en&amp;theme=light"');
   });
 });

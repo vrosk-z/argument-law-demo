@@ -5,6 +5,13 @@ import type { Child, FC } from 'hono/jsx';
 import { mainNavLinks, site } from '../data/site';
 import { getDict, getServices, type Lang, type Theme, type ThemePref } from '../i18n';
 import type { PublicUser } from '../auth';
+import {
+  COLOR_THEMES,
+  DEFAULT_COLOR_THEME,
+  portfolioUrl,
+  themeCanvas,
+  type ColorTheme,
+} from '../theme';
 import { Icon } from './icons';
 import { Logo } from './components';
 
@@ -35,6 +42,7 @@ interface LayoutProps {
   user: PublicUser | null;
   lang?: Lang;
   theme?: ThemePref;
+  color?: ColorTheme;
   query?: string;
   children: Child;
 }
@@ -46,6 +54,7 @@ export const Layout: FC<LayoutProps> = ({
   user,
   lang = 'en',
   theme = 'auto',
+  color = DEFAULT_COLOR_THEME,
   query = '',
   children,
 }) => {
@@ -59,12 +68,17 @@ export const Layout: FC<LayoutProps> = ({
   const year = new Date().getFullYear();
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   const effectiveTheme: Theme = theme === 'light' ? 'light' : 'dark';
-  const nextTheme: Theme = effectiveTheme === 'dark' ? 'light' : 'dark';
   const fontSubset = lang === 'en' ? 'latin' : 'cyrillic';
-  const themeColor = effectiveTheme === 'dark' ? '#151311' : '#f6f3ec';
+  const themeColor = themeCanvas(color, effectiveTheme);
+  const colorLabels: Record<ColorTheme, string> = {
+    orange: d.nav.colorOrange,
+    blue: d.nav.colorBlue,
+    green: d.nav.colorGreen,
+  };
+  const switchThemeLabel = effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark;
 
   return (
-    <html lang={lang} data-theme={theme}>
+    <html lang={lang} data-theme={theme} data-color={color}>
       <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -81,7 +95,7 @@ export const Layout: FC<LayoutProps> = ({
         />
         <link
           rel="preload"
-          href={`/fonts/spectral-500-${fontSubset}-normal.woff2`}
+          href={`/fonts/spectral-${fontSubset}-500-normal.woff2`}
           as="font"
           type="font/woff2"
           crossorigin="anonymous"
@@ -116,8 +130,8 @@ export const Layout: FC<LayoutProps> = ({
               ))}
             </nav>
             <div class="header__actions">
-              <div class="ui-prefs" role="group" aria-label="Language and theme">
-                <div class="lang-switch">
+              <div class="header-controls">
+                <nav class="lang-switch" aria-label={d.nav.languageAria}>
                   <a
                     class={`lang-switch__item${lang === 'en' ? ' is-active' : ''}`}
                     href={buildPrefHref(path, query, 'en', theme)}
@@ -139,17 +153,30 @@ export const Layout: FC<LayoutProps> = ({
                   >
                     RU
                   </a>
+                </nav>
+                <div class="color-switch" role="group" aria-label={d.nav.colorTheme}>
+                  {COLOR_THEMES.map((option) => (
+                    <button
+                      type="button"
+                      class="color-swatch"
+                      data-color={option}
+                      aria-pressed={color === option ? 'true' : 'false'}
+                      aria-label={`${d.nav.colorTheme}: ${colorLabels[option]}`}
+                      title={colorLabels[option]}
+                    >
+                      <span class="color-dot" aria-hidden="true"></span>
+                    </button>
+                  ))}
                 </div>
-                <a
-                  class="theme-toggle"
-                  href={buildPrefHref(path, query, lang, nextTheme)}
+                <button
+                  type="button"
+                  class="color-swatch theme-toggle"
                   data-theme-toggle
-                  aria-label={effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
-                  title={effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark}
+                  aria-label={switchThemeLabel}
+                  title={switchThemeLabel}
                 >
-                  <Icon name="sun" size={16} class="theme-toggle__sun" />
-                  <Icon name="moon" size={16} class="theme-toggle__moon" />
-                </a>
+                  <span class="color-dot theme-dot" aria-hidden="true"></span>
+                </button>
               </div>
               {user ? (
                 <a class="header__login" href="/account">
@@ -282,7 +309,12 @@ export const Layout: FC<LayoutProps> = ({
                 © {year} {d.footer.copyright}
               </span>
               <div class="footer__meta">
-                <a href="https://vrosk-z.github.io/" target="_blank" rel="noopener noreferrer">
+                <a
+                  href={portfolioUrl(color)}
+                  data-portfolio-link
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   {lang === 'en' ? 'Portfolio' : 'Портфолио'}
                 </a>
                 <a

@@ -22,7 +22,7 @@ Live demo: [law.vrosk.duckdns.org](https://law.vrosk.duckdns.org/#blue) (languag
 - Service catalog, practice-area pricing tables, lawyer profiles, reviews, and FAQ accordions
 - Consultation and support forms with client and server validation (Zod)
 - Registration, login, and client account area backed by SQLite sessions and Argon2id password hashing (`Bun.password`)
-- i18n `ru/en` JSON locales with automated key parity tests, theme `light/dark`
+- i18n `ru/en` JSON locales with automated key parity tests, light/dark modes, and three color themes (`orange`, `blue` default, `green`); shareable `/#orange`, `/#blue`, `/#green` links
 
 ## Stack and layout
 
@@ -38,13 +38,13 @@ Stack: Bun (`bun:sqlite`, `Bun.password`), Hono JSX SSR, Zod, plain CSS, progres
 
 ## Configuration
 
-| Variable | Default | Purpose |
-| --- | --- | --- |
-| `PORT` | `3000` | HTTP listen port |
-| `HOST` | `127.0.0.1` | Bind address |
-| `DATA_DIR` | `data` | Directory for SQLite files |
-| `DB_PATH` | `$DATA_DIR/app.db` | Explicit SQLite file path |
-| `NODE_ENV` | unset | Set to `production` to mark session cookies `Secure` |
+| Variable   | Default            | Purpose                                              |
+| ---------- | ------------------ | ---------------------------------------------------- |
+| `PORT`     | `3000`             | HTTP listen port                                     |
+| `HOST`     | `127.0.0.1`        | Bind address                                         |
+| `DATA_DIR` | `data`             | Directory for SQLite files                           |
+| `DB_PATH`  | `$DATA_DIR/app.db` | Explicit SQLite file path                            |
+| `NODE_ENV` | unset              | Set to `production` to mark session cookies `Secure` |
 
 The schema is created automatically on first start.
 

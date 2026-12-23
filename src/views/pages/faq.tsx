@@ -1,12 +1,12 @@
 import type { FC } from 'hono/jsx';
 import { getDict, getFaq, type Lang } from '../../i18n';
+import { portfolioUrl, type ColorTheme } from '../../theme';
 import { CtaBand, FaqList, PageHero } from '../components';
 
 const REPO_URL = 'https://github.com/vrosk-z/argument-law-demo';
-const PORTFOLIO_URL = 'https://vrosk-z.github.io/';
 const STACK_TAGS = ['Bun', 'Hono', 'JSX SSR', 'SQLite', 'Zod', 'TypeScript', 'Podman'] as const;
 
-export const FaqPage: FC<{ lang: Lang }> = ({ lang }) => {
+export const FaqPage: FC<{ lang: Lang; color: ColorTheme }> = ({ lang, color }) => {
   const d = getDict(lang);
   const { categories, items: faqItems } = getFaq(lang);
 
@@ -53,7 +53,12 @@ export const FaqPage: FC<{ lang: Lang }> = ({ lang }) => {
               <div class="project-about__meta">
                 <span>{d.faqPage.aboutLicense}</span>
                 <div class="project-about__links">
-                  <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={portfolioUrl(color)}
+                    data-portfolio-link
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {d.faqPage.aboutPortfolio}
                   </a>
                   <a href="https://t.me/vrosk" target="_blank" rel="noopener noreferrer">

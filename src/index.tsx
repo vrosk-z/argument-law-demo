@@ -20,6 +20,7 @@ import {
   type Theme,
   type ThemePref,
 } from './i18n';
+import { DEFAULT_COLOR_THEME, isColorTheme, type ColorTheme } from './theme';
 import { Layout } from './views/layout';
 import { HomePage } from './views/pages/home';
 import { ServicesPage } from './views/pages/services';
@@ -43,6 +44,7 @@ type AppVariables = {
   user: PublicUser | null;
   lang: Lang;
   theme: ThemePref;
+  color: ColorTheme;
   extraQuery: string;
 };
 
@@ -263,6 +265,7 @@ export function createApp(options: AppOptions = {}) {
     const token = getCookie(c, SESSION_COOKIE);
     c.set('user', token ? auth.findUserBySessionToken(token) : null);
 
+    const isPrefetch = c.req.header('x-prefetch') === '1';
     const qLang = c.req.query('lang');
     const cLang = getCookie(c, 'lang');
     const lang: Lang =
@@ -271,7 +274,7 @@ export function createApp(options: AppOptions = {}) {
         : cLang === 'en' || cLang === 'ru'
           ? cLang
           : parseAcceptLanguage(c.req.header('accept-language'));
-    if (qLang === 'en' || qLang === 'ru') {
+    if ((qLang === 'en' || qLang === 'ru') && !isPrefetch) {
       setCookie(c, 'lang', qLang, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
     }
     c.set('lang', lang);
@@ -287,10 +290,13 @@ export function createApp(options: AppOptions = {}) {
           : chTheme === 'light' || chTheme === 'dark'
             ? chTheme
             : 'auto';
-    if (qTheme === 'dark' || qTheme === 'light') {
+    if ((qTheme === 'dark' || qTheme === 'light') && !isPrefetch) {
       setCookie(c, 'theme', qTheme, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
     }
     c.set('theme', theme);
+
+    const storedColor = getCookie(c, 'color');
+    c.set('color', isColorTheme(storedColor) ? storedColor : DEFAULT_COLOR_THEME);
     c.set('extraQuery', buildExtraQuery(c.req.url));
 
     await next();
@@ -350,6 +356,7 @@ export function createApp(options: AppOptions = {}) {
         description={description}
         lang={c.get('lang') ?? 'en'}
         theme={c.get('theme') ?? 'auto'}
+        color={c.get('color') ?? DEFAULT_COLOR_THEME}
         query={c.get('extraQuery') ?? ''}
       >
         {page}
@@ -469,7 +476,7 @@ export function createApp(options: AppOptions = {}) {
       c,
       d.faqPage.metaTitle,
       '/faq',
-      <FaqPage lang={lang} />,
+      <FaqPage lang={lang} color={c.get('color') ?? DEFAULT_COLOR_THEME} />,
       d.faqPage.metaDescription,
     );
   });
