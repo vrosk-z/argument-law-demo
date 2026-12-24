@@ -2,7 +2,7 @@
 
 Multipage SSR website for a fictional law practice. Built earlier with AI assistance and published under MIT. All names, phone numbers, addresses, prices, tax IDs, and reviews are synthetic placeholders.
 
-Live demo: [law.vrosk.duckdns.org](https://law.vrosk.duckdns.org/#blue) with i18n `en/ru`, three color themes (blue default, orange, green), dark and light modes, and shareable `/#orange`, `/#blue`, `/#green` links.
+Live demo: [argument.vrosk.duckdns.org](https://argument.vrosk.duckdns.org/#blue) with i18n `en/ru`, three color themes (blue default, orange, green), dark and light modes, and shareable `/#orange`, `/#blue`, `/#green` links.
 
 <table>
 <tr>
