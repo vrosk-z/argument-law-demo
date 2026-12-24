@@ -45,7 +45,7 @@ type AppVariables = {
   lang: Lang;
   theme: ThemePref;
   color: ColorTheme;
-  extraQuery: string;
+  query: string;
 };
 
 type AppEnv = {
@@ -177,11 +177,8 @@ function parseAcceptLanguage(header: string | undefined): Lang {
   return bestLang;
 }
 
-function buildExtraQuery(urlStr: string): string {
-  const url = new URL(urlStr);
-  url.searchParams.delete('lang');
-  url.searchParams.delete('theme');
-  return url.searchParams.toString();
+function requestQuery(urlStr: string): string {
+  return new URL(urlStr).searchParams.toString();
 }
 
 export function createApp(options: AppOptions = {}) {
@@ -265,39 +262,31 @@ export function createApp(options: AppOptions = {}) {
     const token = getCookie(c, SESSION_COOKIE);
     c.set('user', token ? auth.findUserBySessionToken(token) : null);
 
-    const isPrefetch = c.req.header('x-prefetch') === '1';
-    const qLang = c.req.query('lang');
-    const cLang = getCookie(c, 'lang');
+    const internalFetch =
+      c.req.header('x-prefetch') === '1' || c.req.header('x-requested-with') === 'fetch';
+    const fetchLang = c.req.header('x-locale');
+    const cookieLang = getCookie(c, 'lang');
     const lang: Lang =
-      qLang === 'en' || qLang === 'ru'
-        ? qLang
-        : cLang === 'en' || cLang === 'ru'
-          ? cLang
+      internalFetch && (fetchLang === 'en' || fetchLang === 'ru')
+        ? fetchLang
+        : cookieLang === 'en' || cookieLang === 'ru'
+          ? cookieLang
           : parseAcceptLanguage(c.req.header('accept-language'));
-    if ((qLang === 'en' || qLang === 'ru') && !isPrefetch) {
-      setCookie(c, 'lang', qLang, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
-    }
     c.set('lang', lang);
 
-    const qTheme = c.req.query('theme');
-    const cTheme = getCookie(c, 'theme');
+    const cookieTheme = getCookie(c, 'theme');
     const chTheme = (c.req.header('sec-ch-prefers-color-scheme') ?? '').trim().toLowerCase();
     const theme: ThemePref =
-      qTheme === 'dark' || qTheme === 'light'
-        ? qTheme
-        : cTheme === 'dark' || cTheme === 'light'
-          ? cTheme
-          : chTheme === 'light' || chTheme === 'dark'
-            ? chTheme
-            : 'auto';
-    if ((qTheme === 'dark' || qTheme === 'light') && !isPrefetch) {
-      setCookie(c, 'theme', qTheme, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'Lax' });
-    }
+      cookieTheme === 'dark' || cookieTheme === 'light'
+        ? cookieTheme
+        : chTheme === 'light' || chTheme === 'dark'
+          ? chTheme
+          : 'auto';
     c.set('theme', theme);
 
     const storedColor = getCookie(c, 'color');
     c.set('color', isColorTheme(storedColor) ? storedColor : DEFAULT_COLOR_THEME);
-    c.set('extraQuery', buildExtraQuery(c.req.url));
+    c.set('query', requestQuery(c.req.url));
 
     await next();
   });
@@ -357,7 +346,7 @@ export function createApp(options: AppOptions = {}) {
         lang={c.get('lang') ?? 'en'}
         theme={c.get('theme') ?? 'auto'}
         color={c.get('color') ?? DEFAULT_COLOR_THEME}
-        query={c.get('extraQuery') ?? ''}
+        query={c.get('query') ?? ''}
       >
         {page}
       </Layout>,

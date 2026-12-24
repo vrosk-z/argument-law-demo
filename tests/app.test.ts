@@ -119,8 +119,8 @@ describe('public pages (EN)', () => {
   ];
 
   for (const [path, marker] of pages) {
-    test(`GET ${path}?lang=en renders fully in English without Cyrillic leakage`, async () => {
-      const response = await app.request(`${path}?lang=en`);
+    test(`GET ${path} renders fully in English without Cyrillic leakage`, async () => {
+      const response = await app.request(path, { headers: { cookie: 'lang=en' } });
       expect(response.status).toBe(200);
       const html = await response.text();
       expect(html).toContain('lang="en"');
@@ -131,7 +131,7 @@ describe('public pages (EN)', () => {
   }
 
   test('unknown page returns English 404 when lang=en', async () => {
-    const response = await app.request('/does-not-exist?lang=en');
+    const response = await app.request('/does-not-exist', { headers: { cookie: 'lang=en' } });
     expect(response.status).toBe(404);
     const html = await response.text();
     expect(html).toContain('Page not found');
@@ -139,7 +139,7 @@ describe('public pages (EN)', () => {
   });
 
   test('EN consultation validation errors are localized', async () => {
-    const invalid = await app.request('/consult?lang=en', {
+    const invalid = await app.request('/consult', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -156,7 +156,7 @@ describe('public pages (EN)', () => {
 
   test('EN form pages render custom checkboxes', async () => {
     for (const path of ['/', '/contacts', '/support', '/login', '/register']) {
-      const response = await app.request(`${path}?lang=en`);
+      const response = await app.request(path, { headers: { cookie: 'lang=en' } });
       const html = await response.text();
       expect(html).toContain('class="checkbox__box"');
     }
@@ -248,7 +248,8 @@ describe('security, static assets, and i18n bundles', () => {
 
     const contactsWithState = await app.request('/contacts?sent=1');
     const contactsHtml = await contactsWithState.text();
-    expect(contactsHtml).toContain('/contacts?sent=1&amp;lang=ru');
+    expect(contactsHtml).toContain('href="/contacts?sent=1" data-lang-switch="ru"');
+    expect(contactsHtml).toContain('href="/contacts?sent=1" data-lang-switch="en"');
 
     const favicon = readFileSync(join(import.meta.dir, '..', 'public/img/favicon.svg'), 'utf8');
     expect(favicon).toContain('#0E1114');
@@ -366,7 +367,7 @@ describe('authentication', () => {
     expect(htmlRu).toContain('client@example.com');
     expect(htmlRu).toContain('Обращений пока нет');
 
-    const accountEn = await app.request('/account?lang=en', { headers: { cookie } });
+    const accountEn = await app.request('/account', { headers: { cookie: `${cookie}; lang=en` } });
     expect(accountEn.status).toBe(200);
     const htmlEn = await accountEn.text();
     expect(htmlEn).toContain('No inquiries yet');
@@ -636,7 +637,7 @@ describe('color themes, header controls, and portfolio links', () => {
     expect(ruHtml).toContain('data-color="green" aria-pressed="true"');
     expect(ruHtml).toContain('aria-label="Цветовая тема: Зелёный" title="Зелёный"');
     expect(ruHtml).toContain('aria-label="Светлая тема" title="Светлая тема"');
-    expect(ruHtml).toContain('class="lang-switch__item is-active" href="/?lang=ru"');
+    expect(ruHtml).toContain('class="lang-switch__item is-active" href="/"');
     expect(ruHtml).toContain('aria-current="true"');
 
     const lightResponse = await app.request('/', { headers: { cookie: 'theme=light' } });
@@ -663,29 +664,31 @@ describe('color themes, header controls, and portfolio links', () => {
     );
   });
 
-  test('prefetch requests render the target locale without persisting preference cookies', async () => {
-    const prefetch = await app.request('/?lang=ru&theme=light', {
-      headers: { 'x-prefetch': '1' },
+  test('prefetch requests render the target locale without setting preference cookies', async () => {
+    const prefetch = await app.request('/', {
+      headers: { 'x-prefetch': '1', 'x-locale': 'ru', cookie: 'theme=light' },
     });
     expect(prefetch.status).toBe(200);
     const prefetchHtml = await prefetch.text();
     expect(prefetchHtml).toContain('lang="ru"');
     expect(prefetchHtml).toContain('data-theme="light"');
     expect(prefetch.headers.get('set-cookie')).toBeNull();
-
-    const real = await app.request('/?lang=ru&theme=light');
-    expect(real.status).toBe(200);
-    const setCookie = real.headers.get('set-cookie') ?? '';
-    expect(setCookie).toContain('lang=ru');
-    expect(setCookie).toContain('theme=light');
   });
 
-  test('language fallback links preserve query params and forced polarity', async () => {
-    const response = await app.request('/contacts?sent=1&theme=light', {
+  test('language and theme query parameters are ignored', async () => {
+    const response = await app.request('/?lang=ru&theme=light');
+    expect(response.status).toBe(200);
+    expect(response.headers.get('set-cookie')).toBeNull();
+    const html = await response.text();
+    expect(html).toContain('<html lang="en" data-theme="auto" data-color="blue">');
+  });
+
+  test('language links preserve existing query parameters', async () => {
+    const response = await app.request('/contacts?sent=1', {
       headers: { cookie: 'lang=en' },
     });
     const html = await response.text();
-    expect(html).toContain('href="/contacts?sent=1&amp;lang=ru&amp;theme=light"');
-    expect(html).toContain('href="/contacts?sent=1&amp;lang=en&amp;theme=light"');
+    expect(html).toContain('href="/contacts?sent=1" data-lang-switch="en"');
+    expect(html).toContain('href="/contacts?sent=1" data-lang-switch="ru"');
   });
 });

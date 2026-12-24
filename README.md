@@ -2,7 +2,7 @@
 
 Multipage SSR website for a fictional law practice. Built earlier with AI assistance and published under MIT. All names, phone numbers, addresses, prices, tax IDs, and reviews are synthetic placeholders.
 
-Live demo: [law.vrosk.duckdns.org](https://law.vrosk.duckdns.org/#blue) with an EN/RU switch, three color themes (blue default, orange, green), dark and light modes, and shareable `/#orange`, `/#blue`, `/#green` links. Legacy `?lang=ru|en` and `?theme=dark|light` parameters still work.
+Live demo: [law.vrosk.duckdns.org](https://law.vrosk.duckdns.org/#blue) with i18n `en/ru`, three color themes (blue default, orange, green), dark and light modes, and shareable `/#orange`, `/#blue`, `/#green` links.
 
 <table>
 <tr>
@@ -24,7 +24,7 @@ Screenshots use the default blue theme; `docs/media/` also includes orange and g
 - Service catalog, practice-area pricing tables, lawyer profiles, reviews, and FAQ accordions
 - Consultation and support forms with client and server validation (Zod)
 - Registration, login, and client account area backed by SQLite sessions and Argon2id password hashing (`Bun.password`)
-- i18n `ru/en` JSON locales with automated key parity tests, light/dark modes, and three color themes (`orange`, `blue` default, `green`); shareable `/#orange`, `/#blue`, `/#green` links
+- i18n `en/ru` JSON locales with automated key parity tests, light/dark modes, and three color themes (`orange`, `blue` default, `green`); shareable `/#orange`, `/#blue`, `/#green` links
 
 ## Stack and layout
 

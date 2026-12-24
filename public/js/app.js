@@ -69,17 +69,6 @@
     );
   }
 
-  function buildPrefHref(lang, themePref) {
-    const url = new URL(window.location.href);
-    url.searchParams.set('lang', lang);
-    if (themePref === 'light' || themePref === 'dark') {
-      url.searchParams.set('theme', themePref);
-    } else {
-      url.searchParams.delete('theme');
-    }
-    return url.pathname + url.search + url.hash;
-  }
-
   function syncThemeColorMeta() {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) throw new Error('Missing theme-color meta');
@@ -102,15 +91,9 @@
     });
   }
 
-  function updatePrefLinks(themePref) {
+  function updateThemeToggle(themePref) {
     const resolved =
       themePref === 'light' || themePref === 'dark' ? themePref : effectiveTheme();
-    document.querySelectorAll('[data-lang-switch]').forEach((link) => {
-      const targetLang = link.getAttribute('data-lang-switch');
-      if (targetLang === 'ru' || targetLang === 'en') {
-        link.setAttribute('href', buildPrefHref(targetLang, themePref));
-      }
-    });
     const themeToggle = document.querySelector('[data-theme-toggle]');
     if (themeToggle) {
       const label = resolved === 'dark' ? getI18n().switchToLight : getI18n().switchToDark;
@@ -123,7 +106,7 @@
     document.documentElement.setAttribute('data-theme', theme);
     if (persist) setPrefCookie('theme', theme);
     syncThemeColorMeta();
-    updatePrefLinks(theme);
+    updateThemeToggle(theme);
   }
 
   function applyColor(color, persist = true) {
@@ -526,15 +509,8 @@
     window.scrollTo({ left: snapshot.scrollX, top: snapshot.scrollY, behavior: 'instant' });
   }
 
-  function buildLocaleFetchUrl(nextLang) {
-    const themePref = getThemePref();
+  function currentFetchUrl() {
     const url = new URL(window.location.href);
-    url.searchParams.set('lang', nextLang);
-    if (themePref === 'light' || themePref === 'dark') {
-      url.searchParams.set('theme', themePref);
-    } else {
-      url.searchParams.delete('theme');
-    }
     url.hash = '';
     return url;
   }
@@ -544,7 +520,9 @@
   }
 
   async function fetchLocaleData(nextLang, url, prefetch) {
-    const headers = prefetch ? { 'X-Prefetch': '1' } : { 'X-Requested-With': 'fetch' };
+    const headers = prefetch
+      ? { 'X-Prefetch': '1', 'X-Locale': nextLang }
+      : { 'X-Requested-With': 'fetch', 'X-Locale': nextLang };
     const [pageResponse, dictResponse] = await Promise.all([
       fetch(url.toString(), { headers }),
       fetch(`/i18n/${nextLang}.json`),
@@ -569,7 +547,7 @@
   }
 
   function prefetchLanguage(nextLang) {
-    const url = buildLocaleFetchUrl(nextLang);
+    const url = currentFetchUrl();
     // Prefetch is an optimization; a failure is ignored and the click retries the request.
     loadLocaleData(nextLang, url, true).catch(() => {});
   }
@@ -578,7 +556,7 @@
     if (langSwitchInFlight) return;
     langSwitchInFlight = true;
     const snapshot = snapshotState();
-    const fetchUrl = buildLocaleFetchUrl(nextLang);
+    const fetchUrl = currentFetchUrl();
     try {
       const { html, nextI18n } = await loadLocaleData(nextLang, fetchUrl, false);
       const doc = new DOMParser().parseFromString(html, 'text/html');
@@ -603,16 +581,7 @@
         }
       }
 
-      const cleanUrl = new URL(window.location.href);
-      cleanUrl.searchParams.delete('lang');
-      cleanUrl.searchParams.delete('theme');
-      window.history.replaceState(
-        window.history.state,
-        '',
-        cleanUrl.pathname + cleanUrl.search + cleanUrl.hash,
-      );
-
-      updatePrefLinks(getThemePref());
+      updateThemeToggle(getThemePref());
       applyColor(getColorTheme(), false);
       bindDynamicDom();
       restoreState(snapshot);
@@ -665,7 +634,7 @@
 
   bindDynamicDom();
   applyColor(getColorTheme(), false);
-  updatePrefLinks(getThemePref());
+  updateThemeToggle(getThemePref());
 
   try {
     window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
@@ -673,7 +642,7 @@
       if (saved === 'light' || saved === 'dark') return;
       document.documentElement.setAttribute('data-theme', 'auto');
       syncThemeColorMeta();
-      updatePrefLinks('auto');
+      updateThemeToggle('auto');
     });
   } catch {
     // Ignore matchMedia errors.

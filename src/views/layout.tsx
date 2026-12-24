@@ -23,16 +23,8 @@ function assetVersion(relPath: string): string {
 const CSS_VERSION = assetVersion('css/styles.css');
 const JS_VERSION = assetVersion('js/app.js');
 
-function buildPrefHref(path: string, extraQuery: string, lang: Lang, theme: ThemePref): string {
-  const params = new URLSearchParams(extraQuery);
-  params.set('lang', lang);
-  if (theme === 'dark' || theme === 'light') {
-    params.set('theme', theme);
-  } else {
-    params.delete('theme');
-  }
-  const qs = params.toString();
-  return qs ? `${path}?${qs}` : path;
+function hrefWithQuery(path: string, query: string): string {
+  return query ? `${path}?${query}` : path;
 }
 
 interface LayoutProps {
@@ -134,7 +126,7 @@ export const Layout: FC<LayoutProps> = ({
                 <nav class="lang-switch" aria-label={d.nav.languageAria}>
                   <a
                     class={`lang-switch__item${lang === 'en' ? ' is-active' : ''}`}
-                    href={buildPrefHref(path, query, 'en', theme)}
+                    href={hrefWithQuery(path, query)}
                     data-lang-switch="en"
                     aria-label={d.nav.langEnAria}
                     aria-current={lang === 'en' ? 'true' : undefined}
@@ -143,7 +135,7 @@ export const Layout: FC<LayoutProps> = ({
                   </a>
                   <a
                     class={`lang-switch__item${lang === 'ru' ? ' is-active' : ''}`}
-                    href={buildPrefHref(path, query, 'ru', theme)}
+                    href={hrefWithQuery(path, query)}
                     data-lang-switch="ru"
                     aria-label={d.nav.langRuAria}
                     aria-current={lang === 'ru' ? 'true' : undefined}
