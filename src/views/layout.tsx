@@ -159,24 +159,26 @@ export const Layout: FC<LayoutProps> = ({
                     </button>
                   ))}
                 </div>
-                <button
-                  type="button"
-                  class="color-swatch color-cycle"
-                  data-color={color}
-                  aria-label={`${d.nav.colorTheme}: ${colorLabels[nextColor]}`}
-                  title={colorLabels[nextColor]}
-                >
-                  <span class="color-dot" aria-hidden="true"></span>
-                </button>
-                <button
-                  type="button"
-                  class="color-swatch theme-toggle"
-                  data-theme-toggle
-                  aria-label={switchThemeLabel}
-                  title={switchThemeLabel}
-                >
-                  <span class="color-dot theme-dot" aria-hidden="true"></span>
-                </button>
+                <div class="appearance-controls">
+                  <button
+                    type="button"
+                    class="color-swatch color-cycle"
+                    data-color={color}
+                    aria-label={`${d.nav.colorTheme}: ${colorLabels[nextColor]}`}
+                    title={colorLabels[nextColor]}
+                  >
+                    <span class="color-dot" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="color-swatch theme-toggle"
+                    data-theme-toggle
+                    aria-label={switchThemeLabel}
+                    title={switchThemeLabel}
+                  >
+                    <span class="color-dot theme-dot" aria-hidden="true"></span>
+                  </button>
+                </div>
               </div>
               {user ? (
                 <a class="header__login" href="/account">
