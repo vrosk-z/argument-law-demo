@@ -9,6 +9,17 @@ export function isColorTheme(value: string | null | undefined): value is ColorTh
   return value === 'orange' || value === 'blue' || value === 'green';
 }
 
+export function nextColorTheme(color: ColorTheme): ColorTheme {
+  switch (color) {
+    case 'orange':
+      return 'blue';
+    case 'blue':
+      return 'green';
+    case 'green':
+      return 'orange';
+  }
+}
+
 export function parseColorThemeHash(hash: string): ColorTheme | null {
   const value = hash.replace(/^#/, '').trim().toLowerCase();
   return isColorTheme(value) ? value : null;

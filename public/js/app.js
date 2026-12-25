@@ -2,6 +2,11 @@
   'use strict';
 
   const COLOR_THEMES = ['orange', 'blue', 'green'];
+  const COLOR_LABEL_KEYS = {
+    orange: 'colorOrange',
+    blue: 'colorBlue',
+    green: 'colorGreen',
+  };
   const DEFAULT_COLOR_THEME = 'blue';
   const PORTFOLIO_BASE_URL = 'https://vrosk-z.github.io/';
 
@@ -30,6 +35,10 @@
 
   function isColorTheme(value) {
     return COLOR_THEMES.includes(value);
+  }
+
+  function nextColorTheme(color) {
+    return COLOR_THEMES[(COLOR_THEMES.indexOf(color) + 1) % COLOR_THEMES.length];
   }
 
   function parseHashColor(hash) {
@@ -78,10 +87,17 @@
   }
 
   function updateColorControls(color) {
-    document.querySelectorAll('.color-swatch[data-color]').forEach((button) => {
+    document.querySelectorAll('.color-switch .color-swatch[data-color]').forEach((button) => {
       const active = button.getAttribute('data-color') === color;
       button.setAttribute('aria-pressed', String(active));
     });
+    const cycle = document.querySelector('.color-cycle');
+    if (!cycle) return;
+    const i18n = getI18n();
+    const nextLabel = i18n[COLOR_LABEL_KEYS[nextColorTheme(color)]];
+    cycle.setAttribute('data-color', color);
+    cycle.setAttribute('aria-label', `${i18n.colorTheme}: ${nextLabel}`);
+    cycle.setAttribute('title', nextLabel);
   }
 
   function updatePortfolioLinks(color) {
@@ -311,11 +327,17 @@
       });
     }
 
-    document.querySelectorAll('.color-swatch[data-color]').forEach((button) => {
+    document.querySelectorAll('.color-switch .color-swatch[data-color]').forEach((button) => {
       button.addEventListener('click', () => {
         const nextColor = button.getAttribute('data-color');
         if (!isColorTheme(nextColor)) return;
         applyColor(nextColor, true);
+      });
+    });
+
+    document.querySelectorAll('.color-cycle').forEach((button) => {
+      button.addEventListener('click', () => {
+        applyColor(nextColorTheme(getColorTheme()), true);
       });
     });
 
@@ -433,7 +455,7 @@
       activeEl instanceof Element ? activeEl.getAttribute('data-lang-switch') : null;
     const focusedTheme = activeEl instanceof Element && activeEl.hasAttribute('data-theme-toggle');
     const focusedColorEl =
-      activeEl instanceof Element ? activeEl.closest('.color-swatch[data-color]') : null;
+      activeEl instanceof Element ? activeEl.closest('.color-switch .color-swatch[data-color]') : null;
     const focusedColor = focusedColorEl ? focusedColorEl.getAttribute('data-color') : null;
 
     return {
@@ -498,7 +520,7 @@
       if (nextToggle instanceof HTMLElement) nextToggle.focus({ preventScroll: true });
     } else if (snapshot.focusedColor) {
       const nextSwatch = document.querySelector(
-        `.color-swatch[data-color="${snapshot.focusedColor}"]`,
+        `.color-switch .color-swatch[data-color="${snapshot.focusedColor}"]`,
       );
       if (nextSwatch instanceof HTMLElement) nextSwatch.focus({ preventScroll: true });
     } else if (snapshot.focusedLang) {

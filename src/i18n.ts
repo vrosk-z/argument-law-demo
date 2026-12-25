@@ -136,6 +136,10 @@ export interface ClientStrings {
   closeMenu: string;
   switchToLight: string;
   switchToDark: string;
+  colorTheme: string;
+  colorOrange: string;
+  colorBlue: string;
+  colorGreen: string;
   showPassword: string;
   hidePassword: string;
   nameMin: string;
@@ -272,6 +276,10 @@ export function getClientStrings(lang: Lang): ClientStrings {
     closeMenu: d.nav.closeMenu,
     switchToLight: d.nav.switchToLight,
     switchToDark: d.nav.switchToDark,
+    colorTheme: d.nav.colorTheme,
+    colorOrange: d.nav.colorOrange,
+    colorBlue: d.nav.colorBlue,
+    colorGreen: d.nav.colorGreen,
     showPassword: d.common.showPassword,
     hidePassword: d.common.hidePassword,
     nameMin: d.validation.nameMin,

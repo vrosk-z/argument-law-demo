@@ -8,6 +8,7 @@ import type { PublicUser } from '../auth';
 import {
   COLOR_THEMES,
   DEFAULT_COLOR_THEME,
+  nextColorTheme,
   portfolioUrl,
   themeCanvas,
   type ColorTheme,
@@ -67,6 +68,7 @@ export const Layout: FC<LayoutProps> = ({
     blue: d.nav.colorBlue,
     green: d.nav.colorGreen,
   };
+  const nextColor = nextColorTheme(color);
   const switchThemeLabel = effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark;
 
   return (
@@ -157,6 +159,15 @@ export const Layout: FC<LayoutProps> = ({
                     </button>
                   ))}
                 </div>
+                <button
+                  type="button"
+                  class="color-swatch color-cycle"
+                  data-color={color}
+                  aria-label={`${d.nav.colorTheme}: ${colorLabels[nextColor]}`}
+                  title={colorLabels[nextColor]}
+                >
+                  <span class="color-dot" aria-hidden="true"></span>
+                </button>
                 <button
                   type="button"
                   class="color-swatch theme-toggle"

@@ -860,6 +860,22 @@ ol {
   background-color: var(--ink);
 }
 
+.color-cycle {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .color-switch {
+    display: none;
+  }
+
+  .color-cycle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+  }
+}
+
 .header__login {
   display: inline-flex;
   align-items: center;
