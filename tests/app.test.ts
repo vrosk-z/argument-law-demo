@@ -249,11 +249,12 @@ describe('security, static assets, and i18n bundles', () => {
     const contactsWithState = await app.request('/contacts?sent=1');
     const contactsHtml = await contactsWithState.text();
     expect(contactsHtml).toContain('href="/contacts?sent=1" data-lang-switch="ru"');
-    expect(contactsHtml).toContain('href="/contacts?sent=1" data-lang-switch="en"');
 
     const favicon = readFileSync(join(import.meta.dir, '..', 'public/img/favicon.svg'), 'utf8');
-    expect(favicon).toContain('#0E1114');
-    expect(favicon).toContain('#72A6D8');
+    expect(favicon).toContain('#111111');
+    expect(favicon).toContain('#F5F5F5');
+    expect(favicon).toContain('prefers-color-scheme:light');
+    expect(favicon.toLowerCase()).not.toContain('#72a6d8');
     expect(favicon.toLowerCase()).not.toContain('#e08462');
     expect(favicon.toLowerCase()).not.toContain('#0b5a4c');
 
@@ -602,20 +603,17 @@ describe('color themes, header controls, and portfolio links', () => {
     expect(invalidHtml).toContain('<meta name="theme-color" content="#f2f3f5"/>');
   });
 
-  test('header renders language toggle, color swatches, and polarity dot', async () => {
+  test('header renders language toggle, color cycle dot, and polarity dot', async () => {
     const enResponse = await app.request('/');
     const enHtml = await enResponse.text();
-    expect(enHtml).toContain('class="lang-switch" aria-label="Language"');
+    expect(enHtml).toContain(
+      'class="color-swatch lang-toggle" href="/" data-lang-switch="ru" aria-label="Language: Russian language" title="Russian language"',
+    );
+    expect(enHtml).toContain('<span class="lang-code">EN</span>');
     expect(enHtml).not.toContain('lang-switch__sep');
-    expect(enHtml).toContain('aria-label="Color theme"');
+    expect(enHtml).not.toContain('class="color-switch"');
     expect(enHtml).toContain(
-      'class="color-swatch" data-color="orange" aria-pressed="false" aria-label="Color theme: Orange" title="Orange"',
-    );
-    expect(enHtml).toContain(
-      'class="color-swatch" data-color="blue" aria-pressed="true" aria-label="Color theme: Blue" title="Blue"',
-    );
-    expect(enHtml).toContain(
-      'class="color-swatch" data-color="green" aria-pressed="false" aria-label="Color theme: Green" title="Green"',
+      'class="color-swatch color-cycle" data-color="blue" aria-label="Color theme: Green" title="Green"',
     );
     expect(enHtml).toContain(
       'class="color-swatch theme-toggle" data-theme-toggle="true" aria-label="Switch to light theme" title="Switch to light theme"',
@@ -623,8 +621,8 @@ describe('color themes, header controls, and portfolio links', () => {
     expect(enHtml).toContain('<span class="color-dot theme-dot" aria-hidden="true"></span>');
     expect(enHtml).not.toContain('theme-toggle__sun');
     expect(enHtml).not.toContain('theme-toggle__moon');
-    const langIndex = enHtml.indexOf('class="lang-switch"');
-    const colorsIndex = enHtml.indexOf('class="color-switch"');
+    const langIndex = enHtml.indexOf('class="color-swatch lang-toggle"');
+    const colorsIndex = enHtml.indexOf('class="color-swatch color-cycle"');
     const polarityIndex = enHtml.indexOf('data-theme-toggle');
     expect(langIndex).toBeGreaterThan(-1);
     expect(colorsIndex).toBeGreaterThan(langIndex);
@@ -632,13 +630,14 @@ describe('color themes, header controls, and portfolio links', () => {
 
     const ruResponse = await app.request('/', { headers: { cookie: 'lang=ru; color=green' } });
     const ruHtml = await ruResponse.text();
-    expect(ruHtml).toContain('class="lang-switch" aria-label="Язык"');
-    expect(ruHtml).toContain('aria-label="Цветовая тема"');
-    expect(ruHtml).toContain('data-color="green" aria-pressed="true"');
-    expect(ruHtml).toContain('aria-label="Цветовая тема: Зелёный" title="Зелёный"');
+    expect(ruHtml).toContain(
+      'class="color-swatch lang-toggle" href="/" data-lang-switch="en" aria-label="Язык: Английский язык" title="Английский язык"',
+    );
+    expect(ruHtml).toContain('<span class="lang-code">RU</span>');
+    expect(ruHtml).toContain(
+      'class="color-swatch color-cycle" data-color="green" aria-label="Цветовая тема: Оранжевый" title="Оранжевый"',
+    );
     expect(ruHtml).toContain('aria-label="Светлая тема" title="Светлая тема"');
-    expect(ruHtml).toContain('class="lang-switch__item is-active" href="/"');
-    expect(ruHtml).toContain('aria-current="true"');
 
     const lightResponse = await app.request('/', { headers: { cookie: 'theme=light' } });
     const lightHtml = await lightResponse.text();
@@ -688,7 +687,6 @@ describe('color themes, header controls, and portfolio links', () => {
       headers: { cookie: 'lang=en' },
     });
     const html = await response.text();
-    expect(html).toContain('href="/contacts?sent=1" data-lang-switch="en"');
     expect(html).toContain('href="/contacts?sent=1" data-lang-switch="ru"');
   });
 });

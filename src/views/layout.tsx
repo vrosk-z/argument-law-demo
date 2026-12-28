@@ -6,7 +6,6 @@ import { mainNavLinks, site } from '../data/site';
 import { getDict, getServices, type Lang, type Theme, type ThemePref } from '../i18n';
 import type { PublicUser } from '../auth';
 import {
-  COLOR_THEMES,
   DEFAULT_COLOR_THEME,
   nextColorTheme,
   portfolioUrl,
@@ -69,6 +68,8 @@ export const Layout: FC<LayoutProps> = ({
     green: d.nav.colorGreen,
   };
   const nextColor = nextColorTheme(color);
+  const nextLang: Lang = lang === 'en' ? 'ru' : 'en';
+  const nextLangLabel = nextLang === 'ru' ? d.nav.langRuAria : d.nav.langEnAria;
   const switchThemeLabel = effectiveTheme === 'dark' ? d.nav.switchToLight : d.nav.switchToDark;
 
   return (
@@ -125,60 +126,33 @@ export const Layout: FC<LayoutProps> = ({
             </nav>
             <div class="header__actions">
               <div class="header-controls">
-                <nav class="lang-switch" aria-label={d.nav.languageAria}>
-                  <a
-                    class={`lang-switch__item${lang === 'en' ? ' is-active' : ''}`}
-                    href={hrefWithQuery(path, query)}
-                    data-lang-switch="en"
-                    aria-label={d.nav.langEnAria}
-                    aria-current={lang === 'en' ? 'true' : undefined}
-                  >
-                    EN
-                  </a>
-                  <a
-                    class={`lang-switch__item${lang === 'ru' ? ' is-active' : ''}`}
-                    href={hrefWithQuery(path, query)}
-                    data-lang-switch="ru"
-                    aria-label={d.nav.langRuAria}
-                    aria-current={lang === 'ru' ? 'true' : undefined}
-                  >
-                    RU
-                  </a>
-                </nav>
-                <div class="color-switch" role="group" aria-label={d.nav.colorTheme}>
-                  {COLOR_THEMES.map((option) => (
-                    <button
-                      type="button"
-                      class="color-swatch"
-                      data-color={option}
-                      aria-pressed={color === option ? 'true' : 'false'}
-                      aria-label={`${d.nav.colorTheme}: ${colorLabels[option]}`}
-                      title={colorLabels[option]}
-                    >
-                      <span class="color-dot" aria-hidden="true"></span>
-                    </button>
-                  ))}
-                </div>
-                <div class="appearance-controls">
-                  <button
-                    type="button"
-                    class="color-swatch color-cycle"
-                    data-color={color}
-                    aria-label={`${d.nav.colorTheme}: ${colorLabels[nextColor]}`}
-                    title={colorLabels[nextColor]}
-                  >
-                    <span class="color-dot" aria-hidden="true"></span>
-                  </button>
-                  <button
-                    type="button"
-                    class="color-swatch theme-toggle"
-                    data-theme-toggle
-                    aria-label={switchThemeLabel}
-                    title={switchThemeLabel}
-                  >
-                    <span class="color-dot theme-dot" aria-hidden="true"></span>
-                  </button>
-                </div>
+                <a
+                  class="color-swatch lang-toggle"
+                  href={hrefWithQuery(path, query)}
+                  data-lang-switch={nextLang}
+                  aria-label={`${d.nav.languageAria}: ${nextLangLabel}`}
+                  title={nextLangLabel}
+                >
+                  <span class="lang-code">{lang.toUpperCase()}</span>
+                </a>
+                <button
+                  type="button"
+                  class="color-swatch color-cycle"
+                  data-color={color}
+                  aria-label={`${d.nav.colorTheme}: ${colorLabels[nextColor]}`}
+                  title={colorLabels[nextColor]}
+                >
+                  <span class="color-dot" aria-hidden="true"></span>
+                </button>
+                <button
+                  type="button"
+                  class="color-swatch theme-toggle"
+                  data-theme-toggle
+                  aria-label={switchThemeLabel}
+                  title={switchThemeLabel}
+                >
+                  <span class="color-dot theme-dot" aria-hidden="true"></span>
+                </button>
               </div>
               {user ? (
                 <a class="header__login" href="/account">

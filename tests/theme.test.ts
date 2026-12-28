@@ -276,18 +276,14 @@ describe('palette contrast (3 themes x dark/light)', () => {
 });
 
 describe('theme control stylesheet rules', () => {
-  test('language switch matches portfolio underline style without loading dim', () => {
+  test('language toggle matches single soft-square button without loading dim', () => {
     expect(css).not.toContain('is-lang-loading');
     expect(css).not.toContain('theme-toggle__');
     expect(css).not.toContain('lang-switch__sep');
-    expect(extractBlock(css, /^\.lang-switch__item\s*\{/m)).toContain(
-      'border-bottom: 1.5px solid transparent',
-    );
-    expect(extractBlock(css, /^\.lang-switch__item\s*\{/m)).toContain(
-      'font-family: var(--font-mono)',
-    );
-    expect(extractBlock(css, /^\.lang-switch__item\.is-active\s*\{/m)).toContain(
-      'border-bottom-color: var(--accent)',
+    expect(css).not.toContain('.color-switch');
+    expect(extractBlock(css, /^\.lang-toggle\s*\{/m)).toContain('font-family: var(--font-mono)');
+    expect(extractBlock(css, /^\.lang-toggle:hover \.lang-code,/m)).toContain(
+      'transform: scale(1.1)',
     );
   });
 
@@ -300,14 +296,8 @@ describe('theme control stylesheet rules', () => {
     expect(extractBlock(css, /^\.color-swatch:hover\s*\{/m)).toContain(
       'background: var(--surface)',
     );
-    expect(extractBlock(css, /^\.color-swatch\[aria-pressed='true'\]\s*\{/m)).toContain(
-      'background: var(--surface-muted)',
-    );
     expect(extractBlock(css, /^\.color-dot\s*\{/m)).toContain('width: 12px');
     expect(extractBlock(css, /^\.color-dot\s*\{/m)).toContain('height: 12px');
-    expect(extractBlock(css, /^\.color-swatch\[aria-pressed='true'\] \.color-dot\s*\{/m)).toContain(
-      'transform: scale(1.3)',
-    );
     expect(extractBlock(css, /^\.theme-toggle:hover \.color-dot\s*\{/m)).toContain(
       'transform: scale(1.3)',
     );

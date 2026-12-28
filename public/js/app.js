@@ -19,7 +19,72 @@
 
   let menuOpen = false;
   let langSwitchInFlight = false;
+  let lastFaviconHref = '';
+  let activeVtId = 0;
   const localeCache = new Map();
+
+  function prefersReducedMotion() {
+    try {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    } catch {
+      return false;
+    }
+  }
+
+  function runViewTransition(kind, update) {
+    if (prefersReducedMotion() || typeof document.startViewTransition !== 'function') {
+      update();
+      return;
+    }
+    const root = document.documentElement;
+    const vtId = ++activeVtId;
+    root.dataset.vt = kind;
+    root.classList.add('is-vt');
+    const transition = document.startViewTransition(() => {
+      update();
+    });
+    void transition.finished
+      .catch(() => {
+        // Ignore skipped view transitions triggered by rapid clicks.
+      })
+      .finally(() => {
+        if (vtId === activeVtId) {
+          root.classList.remove('is-vt');
+          delete root.dataset.vt;
+        }
+      });
+  }
+
+  function buildFaviconHref(bg, fg) {
+    const svg =
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">` +
+      `<title>Argument</title>` +
+      `<rect width="32" height="32" rx="6" fill="${bg}"/>` +
+      `<rect x="14" y="6" width="4" height="4" fill="${fg}"/>` +
+      `<rect x="10" y="10" width="4" height="4" fill="${fg}"/>` +
+      `<rect x="18" y="10" width="4" height="4" fill="${fg}"/>` +
+      `<rect x="6" y="14" width="4" height="12" fill="${fg}"/>` +
+      `<rect x="22" y="14" width="4" height="12" fill="${fg}"/>` +
+      `<rect x="10" y="18" width="12" height="4" fill="${fg}"/>` +
+      `</svg>`;
+    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
+  }
+
+  function syncFavicon(canvas, accent) {
+    if (!canvas || !accent) return;
+    const href = buildFaviconHref(canvas, accent);
+    if (href === lastFaviconHref) return;
+    lastFaviconHref = href;
+    const existing = document.head.querySelector('link[rel="icon"]');
+    const link = existing instanceof HTMLLinkElement ? existing : document.createElement('link');
+    if (!(existing instanceof HTMLLinkElement)) {
+      link.rel = 'icon';
+      link.type = 'image/svg+xml';
+      document.head.append(link);
+    }
+    link.type = 'image/svg+xml';
+    link.href = href;
+  }
 
   const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const phonePattern = /^[+\d][\d\s()-]{9,19}$/;
@@ -81,16 +146,15 @@
   function syncThemeColorMeta() {
     const meta = document.querySelector('meta[name="theme-color"]');
     if (!meta) throw new Error('Missing theme-color meta');
-    const canvas = getComputedStyle(document.documentElement).getPropertyValue('--canvas').trim();
+    const styles = getComputedStyle(document.documentElement);
+    const canvas = styles.getPropertyValue('--canvas').trim();
+    const accent = styles.getPropertyValue('--accent').trim();
     if (!canvas) throw new Error('Missing --canvas color token');
     meta.setAttribute('content', canvas);
+    syncFavicon(canvas, accent);
   }
 
   function updateColorControls(color) {
-    document.querySelectorAll('.color-switch .color-swatch[data-color]').forEach((button) => {
-      const active = button.getAttribute('data-color') === color;
-      button.setAttribute('aria-pressed', String(active));
-    });
     const cycle = document.querySelector('.color-cycle');
     if (!cycle) return;
     const i18n = getI18n();
@@ -323,21 +387,17 @@
       themeToggle.addEventListener('click', (event) => {
         event.preventDefault();
         const current = effectiveTheme();
-        applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        runViewTransition('theme', () => {
+          applyTheme(current === 'dark' ? 'light' : 'dark', true);
+        });
       });
     }
 
-    document.querySelectorAll('.color-switch .color-swatch[data-color]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const nextColor = button.getAttribute('data-color');
-        if (!isColorTheme(nextColor)) return;
-        applyColor(nextColor, true);
-      });
-    });
-
     document.querySelectorAll('.color-cycle').forEach((button) => {
       button.addEventListener('click', () => {
-        applyColor(nextColorTheme(getColorTheme()), true);
+        runViewTransition('theme', () => {
+          applyColor(nextColorTheme(getColorTheme()), true);
+        });
       });
     });
 
@@ -451,12 +511,10 @@
     });
 
     const activeEl = document.activeElement;
-    const focusedLang =
-      activeEl instanceof Element ? activeEl.getAttribute('data-lang-switch') : null;
+    const focusedLang = activeEl instanceof Element && activeEl.hasAttribute('data-lang-switch');
     const focusedTheme = activeEl instanceof Element && activeEl.hasAttribute('data-theme-toggle');
-    const focusedColorEl =
-      activeEl instanceof Element ? activeEl.closest('.color-switch .color-swatch[data-color]') : null;
-    const focusedColor = focusedColorEl ? focusedColorEl.getAttribute('data-color') : null;
+    const focusedColor =
+      activeEl instanceof Element && activeEl.classList.contains('color-cycle');
 
     return {
       scrollX: window.scrollX,
@@ -519,12 +577,10 @@
       const nextToggle = document.querySelector('[data-theme-toggle]');
       if (nextToggle instanceof HTMLElement) nextToggle.focus({ preventScroll: true });
     } else if (snapshot.focusedColor) {
-      const nextSwatch = document.querySelector(
-        `.color-switch .color-swatch[data-color="${snapshot.focusedColor}"]`,
-      );
+      const nextSwatch = document.querySelector('.color-cycle');
       if (nextSwatch instanceof HTMLElement) nextSwatch.focus({ preventScroll: true });
     } else if (snapshot.focusedLang) {
-      const nextFocus = document.querySelector(`[data-lang-switch="${snapshot.focusedLang}"]`);
+      const nextFocus = document.querySelector('[data-lang-switch]');
       if (nextFocus instanceof HTMLElement) nextFocus.focus({ preventScroll: true });
     }
 
@@ -583,30 +639,32 @@
       const { html, nextI18n } = await loadLocaleData(nextLang, fetchUrl, false);
       const doc = new DOMParser().parseFromString(html, 'text/html');
 
-      setPrefCookie('lang', nextLang);
-      window.__I18N__ = nextI18n;
-      document.documentElement.lang = nextLang;
-      document.title = doc.title;
+      runViewTransition('lang', () => {
+        setPrefCookie('lang', nextLang);
+        window.__I18N__ = nextI18n;
+        document.documentElement.lang = nextLang;
+        document.title = doc.title;
 
-      const nextDesc = doc.querySelector('meta[name="description"]');
-      const curDesc = document.querySelector('meta[name="description"]');
-      if (nextDesc && curDesc) {
-        curDesc.setAttribute('content', nextDesc.getAttribute('content') || '');
-      }
-
-      const selectors = ['.skip-link', '.topbar', '.site-header', 'main', '.site-footer', '.mobile-bar'];
-      for (const selector of selectors) {
-        const nextNode = doc.querySelector(selector);
-        const curNode = document.querySelector(selector);
-        if (nextNode && curNode) {
-          curNode.replaceWith(nextNode);
+        const nextDesc = doc.querySelector('meta[name="description"]');
+        const curDesc = document.querySelector('meta[name="description"]');
+        if (nextDesc && curDesc) {
+          curDesc.setAttribute('content', nextDesc.getAttribute('content') || '');
         }
-      }
 
-      updateThemeToggle(getThemePref());
-      applyColor(getColorTheme(), false);
-      bindDynamicDom();
-      restoreState(snapshot);
+        const selectors = ['.skip-link', '.topbar', '.site-header', 'main', '.site-footer', '.mobile-bar'];
+        for (const selector of selectors) {
+          const nextNode = doc.querySelector(selector);
+          const curNode = document.querySelector(selector);
+          if (nextNode && curNode) {
+            curNode.replaceWith(nextNode);
+          }
+        }
+
+        updateThemeToggle(getThemePref());
+        applyColor(getColorTheme(), false);
+        bindDynamicDom();
+        restoreState(snapshot);
+      });
     } catch {
       setPrefCookie('lang', nextLang);
       if (fallbackHref) window.location.href = fallbackHref;
