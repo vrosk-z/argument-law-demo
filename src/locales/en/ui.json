@@ -475,7 +475,7 @@
     "ctaTitle": "Still have questions",
     "ctaText": "Describe your situation to see what legal options are available.",
     "aboutTitle": "About this project",
-    "aboutBody": "Argument Law is an earlier demo built with AI assistance for a fictional law practice. All names, phone numbers, addresses, tax IDs, reviews, and prices are synthetic placeholders. It includes server-side rendering, a service catalog, pricing tables, form validation, authenticated sessions, EN/RU localization, and dark/light themes.",
+    "aboutBody": "Argument Law is a demo website for a fictional law practice. All names, phone numbers, addresses, tax IDs, reviews, and prices are synthetic placeholders. It includes server-side rendering, a service catalog, pricing tables, form validation, authenticated sessions, EN/RU localization, and dark/light themes.",
     "aboutLicense": "MIT · demo project",
     "aboutPortfolio": "Portfolio"
   },
