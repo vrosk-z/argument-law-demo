@@ -287,6 +287,22 @@ describe('theme control stylesheet rules', () => {
     );
   });
 
+  test('header controls are hidden with zero gap and container radii are sharp', () => {
+    const controlsBlocks = [...css.matchAll(/\.header-controls\s*\{([^}]*)\}/g)];
+    expect(controlsBlocks.length).toBeGreaterThan(0);
+    expect(controlsBlocks[0]?.[1]).toContain('display: none');
+    for (const block of controlsBlocks) {
+      for (const gap of block[1]?.matchAll(/gap\s*:\s*([^;]+);/g) ?? []) {
+        expect(gap[1]?.trim()).toBe('0');
+      }
+    }
+
+    const rootRadii = extractBlock(css, /^:root\s*\{(?=\s*--brand-text)/m);
+    expect(rootRadii).toContain('--radius-sm: 0px');
+    expect(rootRadii).toContain('--radius-md: 0px');
+    expect(rootRadii).toContain('--radius-lg: 0px');
+  });
+
   test('color swatches and polarity dot follow the canonical geometry', () => {
     const swatch = extractBlock(css, /^\.color-swatch\s*\{(?=\s*display:\s*inline-flex)/m);
     expect(swatch).toContain('width: 32px');
@@ -298,6 +314,7 @@ describe('theme control stylesheet rules', () => {
     );
     expect(extractBlock(css, /^\.color-dot\s*\{/m)).toContain('width: 12px');
     expect(extractBlock(css, /^\.color-dot\s*\{/m)).toContain('height: 12px');
+    expect(extractBlock(css, /^\.color-dot\s*\{/m)).toContain('border-radius: 50%');
     expect(extractBlock(css, /^\.theme-toggle:hover \.color-dot\s*\{/m)).toContain(
       'transform: scale(1.3)',
     );

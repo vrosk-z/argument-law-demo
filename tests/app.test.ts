@@ -682,6 +682,16 @@ describe('color themes, header controls, and portfolio links', () => {
     expect(html).toContain('<html lang="en" data-theme="auto" data-color="blue">');
   });
 
+  test('contacts map blocks render with sharp corners', async () => {
+    const response = await app.request('/contacts');
+    const html = await response.text();
+    const mapBlocks = [...html.matchAll(/<rect\b[^>]*class="map-block"[^>]*>/g)];
+    expect(mapBlocks.length).toBe(3);
+    for (const block of mapBlocks) {
+      expect(block[0]).not.toMatch(/\brx=/);
+    }
+  });
+
   test('language links preserve existing query parameters', async () => {
     const response = await app.request('/contacts?sent=1', {
       headers: { cookie: 'lang=en' },

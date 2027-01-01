@@ -328,9 +328,9 @@ html[data-theme='light'][data-color='green'] {
   --container: 1200px;
   --header-h: 72px;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
 }
 
 *,
@@ -764,7 +764,8 @@ ol {
 }
 
 .header-controls {
-  display: inline-flex;
+  /* Temporarily hidden until language and theme controls are re-enabled. */
+  display: none;
   align-items: center;
   gap: 0;
 }
@@ -3321,10 +3322,6 @@ a.contact-card:hover strong {
     gap: 8px;
   }
 
-  .header-controls {
-    gap: 8px;
-  }
-
   .features-grid,
   .lawyers-grid,
   .lawyers-grid--four,
@@ -3351,10 +3348,6 @@ a.contact-card:hover strong {
 
   .header__actions {
     margin-left: auto;
-    gap: 8px;
-  }
-
-  .header-controls {
     gap: 8px;
   }
 
@@ -3614,10 +3607,6 @@ a.contact-card:hover strong {
     gap: 4px;
   }
 
-  .header-controls {
-    gap: 0;
-  }
-
   .logo {
     gap: 9px;
   }
@@ -3657,10 +3646,6 @@ a.contact-card:hover strong {
 
   .header__actions {
     gap: 3px;
-  }
-
-  .header-controls {
-    gap: 0;
   }
 
   .logo {

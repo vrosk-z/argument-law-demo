@@ -161,9 +161,9 @@ export const ContactsPage: FC<ContactsPageProps> = ({ lang, sent = false, error 
                   stroke-width="8"
                   fill="none"
                 />
-                <rect class="map-block" x="150" y="96" width="70" height="48" rx="4" />
-                <rect class="map-block" x="330" y="122" width="62" height="44" rx="4" />
-                <rect class="map-block" x="108" y="198" width="58" height="24" rx="4" />
+                <rect class="map-block" x="150" y="96" width="70" height="48" />
+                <rect class="map-block" x="330" y="122" width="62" height="44" />
+                <rect class="map-block" x="108" y="198" width="58" height="24" />
                 <path
                   class="map-pin"
                   d="M282 94c-11 0-20 9-20 20 0 15 20 34 20 34s20-19 20-34c0-11-9-20-20-20Z"
