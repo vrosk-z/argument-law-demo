@@ -25,6 +25,7 @@ Screenshots use the default blue theme; `docs/media/` also includes orange and g
 - Consultation and support forms with client and server validation (Zod)
 - Registration, login, and client account area backed by SQLite sessions and Argon2id password hashing (`Bun.password`)
 - i18n `en/ru` JSON locales with automated key parity tests, light/dark modes, and three color themes (`orange`, `blue` default, `green`); shareable `/#orange`, `/#blue`, `/#green` links
+- Sharp `0px` corners across cards, buttons, inputs, tags, and map blocks; header language and theme controls are temporarily hidden (`display: none` with `gap: 0`)
 
 ## Stack and layout
 
